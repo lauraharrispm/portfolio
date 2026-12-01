@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Recommendations.module.css";
 
 const replies = [
@@ -8,33 +9,58 @@ const replies = [
     name: "Lo Bauman",
     initials: "LB",
     profile: "baumanlaura",
+    photo: "/recommendations/lo-bauman.png",
     quote: "Laura is a dream PM. She really gets the full picture and can translate and build on complex concepts effortlessly.",
   },
   {
     name: "Stephanie Fung",
     initials: "SF",
     profile: "stephaniedfung",
+    photo: "/recommendations/stephanie-fung.jpg",
     quote: "Anyone who works with Laura should count themselves lucky. As an engineer, I really appreciated how easy she made collaboration.\n\nAs our startup’s first PM, she brought a clear focus on data-driven decisions, experimentation, and bringing teams together.",
   },
   {
     name: "Gianna Gross",
     initials: "GG",
     profile: "giannafischer",
+    photo: "/recommendations/gianna-gross.jpg",
     quote: "You can trust Laura to deliver, whether she’s building from 0 to 1 or scaling through hypergrowth.\n\nShe’s got a strong instinct for identifying what matters most, connecting product decisions to broader business goals, and getting teams aligned around (and excited about!) the work that will actually move the needle.",
   },
   {
     name: "Rad Wakefield",
     initials: "RW",
     profile: "rad-wakefield",
+    photo: "/recommendations/rad-wakefield.jpg",
     quote: "It's rare to find someone who can balance the art and science of building something that's both truly valuable and a joy for people to experience.\n\nLaura helps businesses achieve both with ease and confidence. I'd highly recommend her if you're looking for someone to jump in and make a positive impact.",
   },
   {
     name: "Chandini Ramesh",
     initials: "CR",
     profile: "chandinir",
+    photo: "/recommendations/chandini-ramesh.jpg",
     quote: "One of the best PMs I’ve worked with as an analyst. She treated data and measurement as part of the plan, not an afterthought.",
   },
 ];
+
+function Avatar({ photo, initials }: { photo: string; initials: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <span className={styles.avatar} aria-hidden="true">
+      {initials}
+      {!failed && (
+        <Image
+          src={photo}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 10vw, 32px"
+          className={styles.avatarPhoto}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </span>
+  );
+}
 
 function HeartReactions() {
   return (
@@ -226,10 +252,10 @@ export default function Recommendations() {
                     </div>
                   </div>
                 </li>
-                {replies.map(({ name, initials, profile, quote }) => (
+                {replies.map(({ name, initials, profile, photo, quote }) => (
                   <li className={`${styles.msg} ${styles.them}`} key={profile} data-message>
                     <div className={`${styles.content} ${styles.themRow}`}>
-                      <span className={styles.avatar} aria-hidden="true">{initials}</span>
+                      <Avatar photo={photo} initials={initials} />
                       <div className={styles.body}>
                         <a className={styles.sender} href={`https://www.linkedin.com/in/${profile}/`} target="_blank" rel="noopener noreferrer">
                           <span className={styles.senderName}>{name}</span>
@@ -244,7 +270,7 @@ export default function Recommendations() {
                       </div>
                     </div>
                     <div className={styles.typing} data-indicator aria-hidden="true">
-                      <span className={styles.avatar}>{initials}</span>
+                      <Avatar photo={photo} initials={initials} />
                       <span className={styles.dots}><i /><i /><i /></span>
                     </div>
                   </li>

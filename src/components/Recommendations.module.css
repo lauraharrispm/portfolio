@@ -206,6 +206,11 @@
   flex: none;
 }
 
+.avatarPhoto {
+  border-radius: inherit;
+  object-fit: cover;
+}
+
 /* Typing indicator, drawn in the message's own reserved slot. */
 .typing {
   position: absolute;
