@@ -289,43 +289,40 @@
     margin-bottom: 24px;
   }
 
-  /* A real flex row now (not display:contents, see the base rule):
-     align-items:stretch makes the photo and the outcomes card exactly
-     the same height, whichever one's content is taller. */
+  /* A two-column grid now (not display:contents, see the base rule):
+     photo and outcomes card split the row evenly, so the photo grows with
+     the screen instead of leaving the card a wide, mostly empty column.
+     The row is as tall as the square photo, or the card's content if
+     that's taller, and both stretch to it. Capped at 480px so tablets
+     don't get an oversized photo. */
   .photoRow {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
     gap: 14px;
+    max-width: 480px;
     grid-area: photorow;
   }
 
-  /* flex:0 0 108px, not a grid column: matches HeroProfile's own 768px
-     photo width (108px, which doesn't need to scale), as a fixed share
-     of the flex row instead of a grid track. margin-bottom:0 resets the
-     900px breakpoint's 40px (still inherited here, since both media
-     conditions match below 768px): that leftover margin was the real
-     cause of centering silently failing, since it inflated panelCol's
-     margin box to 203px, so align-items:center centered THAT inflated
-     box, not the visible photo, making it look top-aligned. */
-  /* Square photo: as wide as the outcomes card is tall. The card's
-     height is its six 12px lines (1.35 line-height), three rows with 7px
-     padding top and bottom, two 1px dividers, and 2px card padding top
-     and bottom, so this tracks it exactly. If the card's type or spacing
-     changes, update this to match. */
+  /* grid-area:auto drops the "panel" area name from the base rule, which
+     would otherwise add implicit columns to this row's grid.
+     margin-bottom:0 resets the 900px breakpoint's 40px (both media
+     conditions match below 768px). */
   .panelCol {
-    flex: 0 0 calc(6 * 0.75rem * 1.35 + 6 * 7px + 2 * 1px + 2 * 2px);
+    grid-area: auto;
     align-self: stretch;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
     margin-bottom: 0;
     display: flex;
     flex-direction: column;
   }
 
-  /* flex:none: the list sits inside .outcomesCard (which takes the
-     remaining width beside the photo), so it keeps its natural height
-     and the card can center it vertically. min-width:0 lets it shrink
-     below its content's min-content width instead of overflowing. */
+  /* flex:1: the list fills the card's full height so its three rows
+     can share it evenly. min-width:0 lets it shrink below its content's
+     min-content width instead of overflowing. */
   .outcomesList {
-    flex: none;
+    flex: 1;
     min-width: 0;
     flex-direction: column;
     gap: 8px;
@@ -333,30 +330,25 @@
     margin-bottom: 0;
   }
 
-  /* Small label size (12px) here, not body: the outcomes column is only
-     about 100px wide beside the photo at 320px, and "GlossGenius" can't
-     wrap, so body size pushes the whole hero past the screen edge. */
+  /* Scales from 12px on small phones to body size (14px) on large ones,
+     so each result stays on two lines as the card narrows. */
   .outcomeItem {
     flex: none;
     padding: 10px 12px;
-    font-size: 0.75rem;
+    font-size: clamp(0.75rem, 3.25vw, 0.875rem);
     line-height: 1.35;
   }
 
   /* One card instead of three boxes: page cream on the hero tint, with
      a bulleted list inside. */
   .outcomesCard {
-    display: block;
-    flex: 1;
     min-width: 0;
     background: var(--warm-white);
     border-radius: var(--card-radius);
-    padding: 2px 16px;
-    /* Stretched to the photo's height (see .photoRow), with the list
-       centered inside when the photo is the taller of the two. */
+    padding: 4px 16px;
+    /* Stretched to the photo's height (see .photoRow). */
     display: flex;
     flex-direction: column;
-    justify-content: center;
   }
 
   /* Divider rows, not bullets: each result is its own row, and the
@@ -367,10 +359,17 @@
     align-items: stretch;
   }
 
+  /* Each row takes an equal share of the card's height, with its two
+     lines centered in it; 6px padding keeps rows apart when the card is
+     only as tall as its content (the narrowest phones). */
   .outcomeItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: none;
     border-radius: 0;
-    padding: 7px 0;
+    padding: 6px 0;
   }
 
   .outcomeItem + .outcomeItem {
@@ -403,12 +402,20 @@
   }
 }
 
-/* The narrowest phones: a 133px square leaves the outcomes card too
-   narrow, so its bullets wrap to three lines. Narrow the photo back to
-   108px instead, which keeps two lines per bullet; the photo stretches
-   to the card's height, so it goes portrait here. */
+/* The narrowest phones: an even split leaves the outcomes card too
+   narrow, so its results wrap to three lines. Narrow the photo to 108px
+   instead, which keeps two lines per result; the photo stretches to the
+   card's height, so it goes portrait here. */
 @media (max-width: 339px) {
+  .photoRow {
+    grid-template-columns: 108px minmax(0, 1fr);
+  }
+
   .panelCol {
-    flex-basis: 108px;
+    aspect-ratio: auto;
+  }
+
+  .outcomesCard {
+    padding: 4px 12px;
   }
 }
