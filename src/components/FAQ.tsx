@@ -11,7 +11,7 @@ const questions = [
   },
   {
     question: "Is my startup a good fit?",
-    answer: "I work primarily with seed to Series B consumer and marketplace startups that have more growth potential than time to chase it. I love working with people who are quick, considerate, and curious.",
+    answer: "I work primarily with seed to Series B consumer and health tech startups that have more growth potential than time to chase it. I love working with people who are quick, considerate, and curious.",
   },
   {
     question: "Do I need a product manager or a CTO?",

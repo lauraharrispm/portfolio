@@ -31,11 +31,11 @@ export const metadata: Metadata = {
   },
   title: "Laura Harris | Fractional Product Leader",
   description:
-    "Fractional product leader for consumer, marketplace, and health tech startups. Product-led growth, from roadmap to revenue.",
+    "Fractional product leader for consumer and health tech startups. Product-led growth, from roadmap to revenue.",
   openGraph: {
     title: "Laura Harris | Fractional Product Leader",
     description:
-      "Fractional product leader for consumer, marketplace, and health tech startups. Product-led growth, from roadmap to revenue.",
+      "Fractional product leader for consumer and health tech startups. Product-led growth, from roadmap to revenue.",
     url: "https://www.lauraharrispm.com/",
     siteName: "Laura Harris",
     type: "website",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     images: [{ url: "/share-preview-product-led-square.png", alt: "Product-led growth, from roadmap to revenue." }],
     title: "Laura Harris | Fractional Product Leader",
     description:
-      "Fractional product leader for consumer, marketplace, and health tech startups. Product-led growth, from roadmap to revenue.",
+      "Fractional product leader for consumer and health tech startups. Product-led growth, from roadmap to revenue.",
   },
 };
 
