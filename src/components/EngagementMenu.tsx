@@ -82,7 +82,7 @@ export default function EngagementMenu() {
                     </div>
                   </div>
                   <blockquote className={styles.quoteBlock}>
-                    <p className={styles.quote}>{keepLastWords("“She really gets the full picture and can translate and build on complex concepts effortlessly.”")}</p>
+                    <p className={styles.quote}>{keepLastWords("“Laura really gets the full picture and can translate and build on complex concepts effortlessly.”")}</p>
                     <cite className={styles.who}><a href="https://www.linkedin.com/in/baumanlaura" target="_blank" rel="noopener noreferrer">Lo Bauman</a></cite>
                   </blockquote>
                 </div>
