@@ -46,7 +46,7 @@ export default function EngagementMenu() {
                   <p className={styles.course}>Appetizer</p>
                   <h3 className={styles.title}>Every engagement starts with a paid <span className={styles.nowrap}>2-week trial</span></h3>
                   <p className={styles.desc}>
-                    I dig through your data and talk to your customers until the mess is clear, then define and prioritize the problems worth solving. If we’re not a fit, you keep the&nbsp;findings.
+                    I dig through your data and talk to your customers until the mess is clear, then define and prioritize the problems worth solving. Even if we’re not a fit, you keep the&nbsp;findings.
                     <Example id="trial" caseStudy>At a pediatric health startup, about a third of referred families dropped off on the first step. Digging in showed why: insurance questions they couldn’t answer, on a form that didn’t know what care they needed.</Example>
                   </p>
                   <div className={styles.bread}>
@@ -91,8 +91,8 @@ export default function EngagementMenu() {
                   <p className={styles.course}>Dessert</p>
                   <h3 className={styles.title}>Impact that compounds after we&nbsp;wrap</h3>
                   <p className={styles.desc}>{keepLastWords("The roadmap, specs, and metrics. Systems that keep running after I step back, like a growth review rhythm and a backlog your team can run. And help hiring your full-time PM when it’s time.")}</p>
-                  <a className={styles.cta} href="#book" onClick={() => trackEvent("cta_click", { cta_label: "book_intro_call", cta_location: "process" })}>
-                    Book an intro call <span aria-hidden="true">→</span>
+                  <a className={styles.cta} href="#book" onClick={() => trackEvent("cta_click", { cta_label: "lets_chat", cta_location: "process" })}>
+                    Let&apos;s chat
                   </a>
                 </div>
                 <div className={styles.flash} aria-hidden="true" />

@@ -1,5 +1,5 @@
 .section {
-  padding: var(--section-padding-v) 0;
+  padding: var(--band-gap) 0 var(--section-padding-v);
   background: var(--warm-white);
   color: var(--charcoal);
 }
@@ -69,6 +69,6 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding: var(--section-padding-v-mobile) 0; }
+  .section { padding: var(--band-gap-mobile) 0 var(--section-padding-v-mobile); }
   .heading { margin-bottom: var(--section-heading-gap-mobile); }
 }

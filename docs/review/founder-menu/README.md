@@ -30,7 +30,7 @@ The menu follows desktop A5 and mobile D from the handover dated December 15, 20
 - Laura requested neutral founder cards to keep the hero’s blush dominant, a direct “How we work together” heading, and consistent mobile spacing. FAQ, AI chat, Recommendations, and booking styles only change their mobile heading-to-content gaps. Recommendations content is unchanged.
 - Laura subsequently requested two roadmap sentences, explicit spacing in “1 to 3 days,” and removal of Lo’s menu quote on both desktop and mobile. Desktop panels are 480px tall, reduced from 560px; the checked 390px phone panels are 443px tall. Lo’s original recommendation remains in References.
 - FAQ copy and `src/content/chat/knowledge.md` still need the paid 2-week trial and the two continuing options added in a separate approved change.
-- No production deployment or merge is authorized until Laura has reviewed the preview on desktop and phone.
+- Laura authorized publication on December 15, 2026, with final edits: “Even if we’re not a fit, you keep the findings,” more space above the founder heading (88px desktop / 56px mobile), and a “Let’s chat” menu CTA. The CTA analytics label is `lets_chat`, with location `process`.
 
 ## Screenshots
 
