@@ -123,22 +123,37 @@
 .bread { margin-top: 32px; }
 .bread p { font-size: .8125rem; line-height: 1.6; color: var(--charcoal-muted); text-wrap: pretty; }
 
-.mark {
-  position: relative;
+.exampleTrigger {
   display: inline;
-  margin-left: 0;
-  padding: 0 1px;
+  appearance: none;
+  padding: 0;
   border: 0;
   background: none;
-  font: 400 1.05em/0 var(--font-body);
-  color: var(--menu-coral-text);
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  white-space: normal;
   vertical-align: baseline;
-  top: -.35em;
-  border-radius: 3px;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-.mark::after { content: ""; position: absolute; inset: -8px -6px; }
-.mark:hover, .mark[aria-expanded="true"] { color: var(--coral); }
-.mark:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.exampleTrigger:hover,
+.exampleTrigger:focus-visible { text-decoration-style: solid; }
+.exampleTrigger:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 2px; }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .pop {
   position: absolute;
   display: block;
@@ -188,7 +203,6 @@
   .face, .left > .face, .right > .face { border: var(--card-border); border-radius: var(--card-radius); }
   .inner { padding: 24px; }
   .back, .flash { display: none; }
-  .mark::after { inset: -12px -10px; }
   .bread { margin-top: 24px; }
 
   .section[data-carousel] { padding: var(--section-padding-v-mobile) 0; }

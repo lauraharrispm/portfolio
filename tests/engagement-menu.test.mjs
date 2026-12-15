@@ -8,7 +8,7 @@ const output = ts.transpileModule(fs.readFileSync("src/components/engagement-men
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 
-function controllerFixture({ mobile = true, reduced = false } = {}) {
+function controllerFixture({ mobile = true, reduced = false, examples = false } = {}) {
   class Element extends EventTarget {
     attrs = new Map();
     inert = false;
@@ -16,6 +16,13 @@ function controllerFixture({ mobile = true, reduced = false } = {}) {
     offsetLeft = 31.2;
     clientWidth = 390;
     scrollLeft = 0;
+    offsetHeight = 160;
+    style = {};
+    getBoundingClientRect() { return { left: 31, right: 359, top: 150, bottom: 594, width: 328, height: 444 }; }
+    closest(selector) { return selector === "[data-menu-panel]" ? this.hostPanel : this.hostInner; }
+    matches() { return false; }
+    contains() { return false; }
+    focus() { this.focused = true; this.dispatchEvent(new Event("focus")); }
     setAttribute(key, value) { this.attrs.set(key, value); }
     removeAttribute(key) { this.attrs.delete(key); }
     toggleAttribute(key, enabled) { if (enabled) this.setAttribute(key, ""); else this.removeAttribute(key); }
@@ -28,8 +35,16 @@ function controllerFixture({ mobile = true, reduced = false } = {}) {
   panels.forEach((panel, index) => { panel.offsetLeft += index * 339.6; });
   const dots = [new Element(), new Element(), new Element()];
   const section = new Element();
-  section.querySelector = selector => selector === "[data-menu]" ? menu : stage;
-  section.querySelectorAll = selector => selector === "[data-menu-panel]" ? panels : selector === "[data-menu-dot]" ? dots : [];
+  const inner = new Element();
+  const button = new Element();
+  const pop = new Element();
+  pop.offsetParent = inner;
+  button.hostInner = inner;
+  button.hostPanel = panels[0];
+  button.setAttribute("aria-controls", "fixture-example");
+  button.getBoundingClientRect = () => ({ left: 60, right: 260, top: 250, bottom: 274, width: 200, height: 24 });
+  section.querySelector = selector => selector === "[data-menu]" ? menu : selector === "#fixture-example" ? pop : stage;
+  section.querySelectorAll = selector => selector === "[data-menu-panel]" ? panels : selector === "[data-menu-dot]" ? dots : examples ? [button] : [];
   const mobileQuery = Object.assign(new EventTarget(), { matches: mobile });
   const reduceQuery = Object.assign(new EventTarget(), { matches: reduced });
   const win = Object.assign(new EventTarget(), {
@@ -41,11 +56,12 @@ function controllerFixture({ mobile = true, reduced = false } = {}) {
   const frames = [];
   vm.runInNewContext(output, {
     module: controllerModule, exports: controllerModule.exports, window: win, document: doc,
+    innerWidth: 390, innerHeight: 844, getComputedStyle: () => ({ getPropertyValue: () => "64" }),
     setTimeout, clearTimeout, requestAnimationFrame: callback => { frames.push(callback); return frames.length; }, cancelAnimationFrame() {},
   });
   const dispose = controllerModule.exports.setupEngagementMenu(section);
   const flush = () => { while (frames.length) frames.shift()(); };
-  return { section, panels, dots, stage, win, reduceQuery, dispose, flush };
+  return { section, panels, dots, stage, win, doc, button, pop, reduceQuery, dispose, flush };
 }
 
 test("vertical page scroll does not change courses or pin the mobile section", () => {
@@ -103,5 +119,41 @@ test("desktop reduced motion stays open without carousel semantics", () => {
     assert.ok(!fixture.section.attrs.has("data-folded"));
     assert.ok(!fixture.stage.attrs.has("aria-roledescription"));
     assert.ok(fixture.panels.every(panel => !panel.inert));
+  } finally { fixture.dispose(); }
+});
+
+
+test("touch phrase activation toggles its example and outside taps close it", () => {
+  const fixture = controllerFixture({ examples: true });
+  try {
+    fixture.flush();
+    const pointer = new Event("pointerdown");
+    Object.defineProperty(pointer, "pointerType", { value: "touch" });
+    fixture.button.dispatchEvent(pointer);
+    fixture.button.focus();
+    fixture.button.dispatchEvent(new Event("click"));
+    assert.equal(fixture.button.getAttribute("aria-expanded"), "true");
+    assert.ok(fixture.pop.attrs.has("data-open"));
+    fixture.button.dispatchEvent(new Event("click"));
+    assert.equal(fixture.button.getAttribute("aria-expanded"), "false");
+    fixture.button.dispatchEvent(new Event("click"));
+    assert.ok(fixture.pop.attrs.has("data-open"));
+    fixture.doc.dispatchEvent(new Event("click"));
+    assert.ok(!fixture.pop.attrs.has("data-open"));
+  } finally { fixture.dispose(); }
+});
+
+test("Escape closes a focused phrase example and preserves trigger focus", () => {
+  const fixture = controllerFixture({ examples: true });
+  try {
+    fixture.flush();
+    fixture.button.focus();
+    assert.ok(fixture.pop.attrs.has("data-open"));
+    const escape = new Event("keydown", { cancelable: true });
+    Object.defineProperty(escape, "key", { value: "Escape" });
+    fixture.doc.dispatchEvent(escape);
+    assert.ok(!fixture.pop.attrs.has("data-open"));
+    assert.equal(fixture.button.getAttribute("aria-expanded"), "false");
+    assert.ok(fixture.button.focused);
   } finally { fixture.dispose(); }
 });
