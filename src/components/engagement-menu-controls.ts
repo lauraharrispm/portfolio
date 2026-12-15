@@ -1,16 +1,4 @@
-const HOLD_ENDS = [0.22, 0.61];
-const HOLD_STARTS = [0.39, 0.78];
-const CENTERS = [0.11, 0.5, 0.89];
 const clamp = (value: number, low = 0, high = 1) => Math.max(low, Math.min(high, value));
-const ease = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-export function menuPosition(progress: number) {
-  if (progress <= HOLD_ENDS[0]) return 0;
-  if (progress < HOLD_STARTS[0]) return ease((progress - HOLD_ENDS[0]) / (HOLD_STARTS[0] - HOLD_ENDS[0]));
-  if (progress <= HOLD_ENDS[1]) return 1;
-  if (progress < HOLD_STARTS[1]) return 1 + ease((progress - HOLD_ENDS[1]) / (HOLD_STARTS[1] - HOLD_ENDS[1]));
-  return 2;
-}
 
 // The controller is scoped to this section. Its cleanup also runs when React
 // remounts effects in development, so no scroll or document handlers accumulate.
@@ -19,7 +7,7 @@ export function setupEngagementMenu(section: HTMLElement) {
   const panels = [...section.querySelectorAll<HTMLElement>("[data-menu-panel]")];
   const dots = [...section.querySelectorAll<HTMLButtonElement>("[data-menu-dot]")];
   const marks = [...section.querySelectorAll<HTMLButtonElement>("[data-menu-mark]")];
-  const pinbox = section.querySelector<HTMLElement>("[data-menu-pinbox]")!;
+  const stage = section.querySelector<HTMLElement>("[data-menu-stage]")!;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 900px)");
   const cleanup: (() => void)[] = [];
@@ -32,18 +20,12 @@ export function setupEngagementMenu(section: HTMLElement) {
   let quietFocus = false;
   let pointerType = "";
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
-  let settleTimer: ReturnType<typeof setTimeout> | undefined;
   let openingTimer: ReturnType<typeof setTimeout> | undefined;
   let frame = 0;
   let opened = false;
   let observer: IntersectionObserver | undefined;
-  let position = 0;
-  let lastRest = -1;
-  let autoTarget: number | null = null;
-  let shortViewport = false;
-  let navigating = false;
+  let selected = 0;
   const navHeight = () => parseFloat(getComputedStyle(section).getPropertyValue("--nav-height")) || 64;
-  const isPinned = () => mobile.matches && !reduce.matches && !shortViewport;
 
   function hide(refocus = false) {
     clearTimeout(hideTimer);
@@ -155,84 +137,41 @@ export function setupEngagementMenu(section: HTMLElement) {
     observer.observe(menu);
   }
 
-  function geometry() {
-    return {
-      top: section.getBoundingClientRect().top + scrollY - navHeight(),
-      // Measure the natural sticky box so its entry and release retain the
-      // same section spacing as the rest of the mobile page.
-      length: Math.max(1, section.offsetHeight - pinbox.offsetHeight),
-    };
+  function select(index: number) {
+    selected = index;
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
+    panels.forEach((panel, i) => { panel.inert = mobile.matches && i !== index; });
   }
-  function progress() { const g = geometry(); return (scrollY - g.top) / g.length; }
-  function resetPanels() {
-    section.removeAttribute("data-pinned");
-    menu.style.removeProperty("transform");
-    panels.forEach(panel => {
-      panel.style.removeProperty("transform");
-      panel.style.removeProperty("transform-origin");
-      panel.querySelector<HTMLElement>("[data-menu-face]")?.style.removeProperty("--shade");
-      panel.inert = false;
-    });
+  function targetLeft(index: number) {
+    const panel = panels[index];
+    return Math.max(0, panel.offsetLeft - (stage.clientWidth - panel.offsetWidth) / 2);
+  }
+  function goTo(index: number, animate = true) {
+    if (!mobile.matches) return;
+    hide();
+    stage.scrollTo({ left: targetLeft(index), top: 0, behavior: animate && !reduce.matches ? "smooth" : "auto" });
+    if (!animate || reduce.matches) select(index);
   }
   function render() {
     frame = 0;
-    if (!isPinned()) return;
-    section.setAttribute("data-pinned", "");
-    const p = progress();
-    position = menuPosition(clamp(p));
-    menu.style.transform = `translateX(${-position * panels[0].offsetWidth}px)`;
-    panels.forEach((panel, index) => {
-      const distance = clamp(index - position, -1, 1);
-      panel.style.transformOrigin = distance > 0 ? "0 50%" : "100% 50%";
-      panel.style.transform = `rotateY(${distance * 28}deg)`;
-      panel.querySelector<HTMLElement>("[data-menu-face]")!.style.setProperty("--shade", String(Math.min(1, Math.abs(distance) * 1.3)));
-      // Offscreen panels are not extra invisible tab stops. The course buttons
-      // provide keyboard and screen reader access to every panel.
-      panel.inert = Math.abs(index - position) > .02;
-    });
-    const nearest = Math.round(position);
-    dots.forEach((dot, index) => dot.setAttribute("aria-current", index === nearest ? "true" : "false"));
-    if (current && Math.abs(position - Number(current.button.closest<HTMLElement>("[data-menu-panel]")!.dataset.menuPanel)) > .02) hide();
+    if (!mobile.matches) return;
+    const nearest = panels.reduce((best, _panel, index) =>
+      Math.abs(targetLeft(index) - stage.scrollLeft) < Math.abs(targetLeft(best) - stage.scrollLeft) ? index : best, 0);
+    select(nearest);
   }
-  function goTo(index: number) {
-    if (!isPinned()) return;
+  // Only this local scroll container drives the carousel. Vertical page scroll
+  // stays native and never changes courses or pins the menu to the viewport.
+  listen(stage, "scroll", () => {
     hide();
-    autoTarget = index;
-    lastRest = index;
-    const g = geometry();
-    window.scrollTo({ top: g.top + CENTERS[index] * g.length, behavior: "smooth" });
-  }
-  function settle() {
-    if (!isPinned()) return;
-    const p = progress();
-    const next = Math.round(menuPosition(clamp(p)));
-    if (navigating) {
-      navigating = false;
-      autoTarget = null;
-      lastRest = p <= 0 ? -1 : p >= 1 ? 3 : next;
-      return;
-    }
-    if (autoTarget !== null) {
-      autoTarget = null;
-      lastRest = next;
-      return;
-    }
-    // A touch/wheel flick can cross several hold bands in one event. Require
-    // a rest on Mains before continuing in either direction through the menu.
-    if ((lastRest <= 0 && p >= HOLD_STARTS[1]) || (lastRest >= 2 && p <= HOLD_ENDS[0])) {
-      goTo(1);
-      return;
-    }
-    if (p <= 0 || p >= 1) { lastRest = p <= 0 ? -1 : 3; return; }
-    if ((p > HOLD_ENDS[0] && p < HOLD_STARTS[0]) || (p > HOLD_ENDS[1] && p < HOLD_STARTS[1])) goTo(next);
-    else lastRest = next;
-  }
-  function onScroll() {
-    if (!isPinned()) return;
     if (!frame) frame = requestAnimationFrame(render);
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, 140);
-  }
+  }, { passive: true });
+  listen(stage, "keydown", (event) => {
+    if (event.target !== stage || !mobile.matches) return;
+    const key = (event as KeyboardEvent).key;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+    goTo(key === "Home" ? 0 : key === "End" ? 2 : clamp(selected + (key === "ArrowRight" ? 1 : -1), 0, 2));
+  });
   for (const [index, dot] of dots.entries()) {
     listen(dot, "click", () => goTo(index));
     listen(dot, "keydown", (event) => {
@@ -244,37 +183,26 @@ export function setupEngagementMenu(section: HTMLElement) {
       goTo(target);
     });
   }
-  // A new gesture can interrupt a dot-triggered smooth scroll.
-  for (const type of ["wheel", "touchstart"]) listen(window, type, () => { autoTarget = null; }, { passive: true });
-  // Site navigation and case-study deep links must not be mistaken for a
-  // fast scroll gesture and pulled back into the pinned menu.
-  listen(document, "click", (event) => {
-    if ((event.target as HTMLElement).closest('a[href^="#"]')) navigating = true;
-  });
-  listen(window, "hashchange", () => { navigating = true; });
-
   function configure() {
     hide();
     finishOpening();
-    resetPanels();
-    shortViewport = false;
-    if (mobile.matches && !reduce.matches) {
-      section.setAttribute("data-pinned", "");
-      // On short displays or enlarged text, preserve readable, reachable copy
-      // using the same plain stack as the reduced-motion fallback.
-      shortViewport = pinbox.scrollHeight > innerHeight - navHeight() + 2;
-      if (shortViewport) resetPanels();
-      else lastRest = Math.round(menuPosition(clamp(progress())));
+    section.toggleAttribute("data-carousel", mobile.matches);
+    if (mobile.matches) {
+      stage.setAttribute("role", "region");
+      stage.setAttribute("aria-roledescription", "carousel");
+      stage.setAttribute("aria-labelledby", "menu-heading");
+      stage.tabIndex = 0;
+    } else {
+      for (const name of ["role", "aria-roledescription", "aria-labelledby", "tabindex"]) stage.removeAttribute(name);
+      stage.scrollLeft = 0;
     }
     observeOpening();
-    if (isPinned()) render();
+    if (mobile.matches) goTo(selected, false);
   }
-  listen(window, "scroll", onScroll, { passive: true });
   listen(window, "resize", configure);
   listen(mobile, "change", configure);
   listen(reduce, "change", configure);
   configure();
-  // Webfont arrival can change the minimum height of the pinned menu.
   let disposed = false;
   void document.fonts.ready.then(() => { if (!disposed) configure(); });
 
@@ -283,11 +211,11 @@ export function setupEngagementMenu(section: HTMLElement) {
     cleanup.forEach(dispose => dispose());
     observer?.disconnect();
     clearTimeout(hideTimer);
-    clearTimeout(settleTimer);
     clearTimeout(openingTimer);
     cancelAnimationFrame(frame);
     hide();
     finishOpening();
-    resetPanels();
+    section.removeAttribute("data-carousel");
+    for (const name of ["role", "aria-roledescription", "aria-labelledby", "tabindex"]) stage.removeAttribute(name);
   };
 }

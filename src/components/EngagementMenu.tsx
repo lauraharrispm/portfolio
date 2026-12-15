@@ -62,8 +62,8 @@ export default function EngagementMenu() {
             <div className={`${styles.panel} ${styles.middle}`} data-menu-panel="1">
               <div className={styles.face} data-menu-face>
                 <div className={styles.inner} data-menu-inner>
-                  <p className={styles.course}>Mains</p>
-                  <h3 className={styles.title}>Then pick what&nbsp;fits</h3>
+                  <p className={styles.course}>Main course</p>
+                  <h3 className={styles.title}>Choose what comes&nbsp;next</h3>
                   <div className={styles.options}>
                     <div>
                       <h4 className={styles.dish}>Build the&nbsp;roadmap</h4>
@@ -102,7 +102,7 @@ export default function EngagementMenu() {
           </div>
         </div>
         <nav className={styles.courses} aria-label="Menu courses">
-          {["Appetizer", "Mains", "Dessert"].map((course, index) => (
+          {["Appetizer", "Main course", "Dessert"].map((course, index) => (
             <button key={course} type="button" data-menu-dot={index} aria-label={course}
               aria-current={index === 0 ? "true" : "false"}>{course}</button>
           ))}

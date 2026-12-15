@@ -191,25 +191,35 @@
   .mark::after { inset: -12px -10px; }
   .bread { margin-top: 24px; }
 
-  .section[data-pinned] { height: 300svh; padding: 0; }
-  .section[data-pinned] .pinbox {
-    position: sticky;
-    top: var(--nav-height);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    overflow: hidden;
-    padding: var(--section-padding-v-mobile) 0;
+  .section[data-carousel] { padding: var(--section-padding-v-mobile) 0; }
+  .section[data-carousel] .heading { padding: 0 20px; }
+  .section[data-carousel] .stage {
+    width: 100%;
+    max-width: none;
+    perspective: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8vw;
+    scrollbar-width: none;
   }
-  .section[data-pinned] .heading { padding: 0 12px; flex-shrink: 0; }
-  .section[data-pinned] .stage { perspective: 1100px; width: 100%; max-width: none; }
-  .section[data-pinned] .menu { display: flex; align-items: stretch; gap: 0; width: max-content; padding: 0 8vw; transform-style: flat; will-change: transform; }
-  .section[data-pinned] .panel { flex: 0 0 84vw; width: 84vw; }
-  .section[data-pinned] .left > .face { border-right: 0; border-radius: var(--card-radius) 0 0 var(--card-radius); }
-  .section[data-pinned] .middle > .face { border-radius: 0; }
-  .section[data-pinned] .right > .face { border-left: 0; border-radius: 0 var(--card-radius) var(--card-radius) 0; }
-  .section[data-pinned] .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: rgba(46,40,32,.16); opacity: var(--shade, 0); }
-  .section[data-pinned] .courses { display: flex; justify-content: center; gap: 4px; margin-top: 12px; flex-shrink: 0; }
+  .section[data-carousel] .stage::-webkit-scrollbar { display: none; }
+  .section[data-carousel] .stage:focus-visible { outline: 2px solid var(--coral); outline-offset: -2px; }
+  .section[data-carousel] .menu {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: max-content;
+    padding: 0 8vw;
+    transform-style: flat;
+  }
+  .section[data-carousel] .panel {
+    flex: 0 0 84vw;
+    width: 84vw;
+    scroll-snap-align: center;
+  }
+  .section[data-carousel] .courses { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
   .courses button { padding: 10px; font-size: 0; line-height: 0; }
   .courses button::before { content: ""; display: block; width: 7px; height: 7px; border-radius: 50%; background: #d8d0c6; transition: background .2s; }
   .courses button[aria-current="true"]::before { background: var(--coral); }
