@@ -9,17 +9,29 @@ function keepLastWords(text: string) {
   return text.replace(/ (\S+)$/, "\u00a0$1");
 }
 
-function Example({ id, trigger, children, caseStudy = false }: {
+function Example({ id, trigger, punctuation }: {
   id: string;
   trigger: string;
+  punctuation: "." | ",";
+}) {
+  return (
+    <button className={styles.exampleTrigger} data-menu-mark type="button"
+      aria-label={trigger} aria-describedby={`menu-example-hint-${id}`}
+      aria-expanded="false" aria-controls={`menu-example-${id}`} aria-haspopup="dialog">
+      <span className={styles.triggerText}>{trigger}</span>{punctuation}
+    </button>
+  );
+}
+
+// Keep out-of-flow hints and cards outside the sentence. In WebKit, putting
+// them between an inline button and its punctuation can strand that punctuation.
+function ExampleCard({ id, children, caseStudy = false }: {
+  id: string;
   children: string;
   caseStudy?: boolean;
 }) {
   return (
     <>
-      <button className={styles.exampleTrigger} data-menu-mark type="button"
-        aria-describedby={`menu-example-hint-${id}`} aria-expanded="false"
-        aria-controls={`menu-example-${id}`} aria-haspopup="dialog">{trigger}</button>
       <span id={`menu-example-hint-${id}`} className={styles.srOnly}>See an example</span>
       <span className={styles.pop} data-menu-pop id={`menu-example-${id}`} role="dialog"
         aria-label={`Example: ${id === "trial" ? "paid trial" : id === "roadmap" ? "build the roadmap" : "solve one problem"}`}>
@@ -49,8 +61,9 @@ export default function EngagementMenu() {
                   <p className={styles.course}>Start</p>
                   <h3 className={styles.title}>Every engagement starts with a paid <span className={styles.nowrap}>2-week trial</span></h3>
                   <p className={styles.desc}>
-                    I dig through your data and talk to your customers until the mess is clear, then define and prioritize <Example id="trial" trigger="the problems worth solving" caseStudy>At a pediatric health startup, about a third of referred families dropped off on the first step. Digging in showed why: insurance questions they couldn’t answer, on a form that didn’t know what care they needed.</Example>. Even if we’re not a fit, you keep the&nbsp;findings.
+                    I dig through your data and talk to your customers until the mess is clear, then define and prioritize <Example id="trial" trigger="the problems worth solving" punctuation="." />{" "}Even if we’re not a fit, you keep the&nbsp;findings.
                   </p>
+                  <ExampleCard id="trial" caseStudy>At a pediatric health startup, about a third of referred families dropped off on the first step. Digging in showed why: insurance questions they couldn’t answer, on a form that didn’t know what care they needed.</ExampleCard>
                   <div className={styles.bread}>
                     <h4 className={styles.dish}>Always&nbsp;included</h4>
                     <p>{keepLastWords("I prototype early, ship with your engineers, and measure what moved. Your team learns as we go, and I check everything before it reaches you, AI output included.")}</p>
@@ -70,15 +83,17 @@ export default function EngagementMenu() {
                     <div>
                       <h4 className={styles.dish}>Build the&nbsp;roadmap</h4>
                       <p className={styles.desc}>
-                        I <Example id="roadmap" trigger="shape it with you, then deliver it">In a 10-week fractional engagement with a pediatric health startup, I built the roadmap with the cofounders: intake first, then the patient portal, for the most impact per engineering hour. Then I delivered both, with specs ready weeks before engineering needed them.</Example>. I work <span className={styles.nowrap}>1 to 3 days</span>{" "}a week, usually for 2 months or&nbsp;more.
+                        I <Example id="roadmap" trigger="shape it with you, then deliver it" punctuation="." />{" "}I work <span className={styles.nowrap}>1 to 3 days</span>{" "}a week, usually for 2 months or&nbsp;more.
                       </p>
+                      <ExampleCard id="roadmap">In a 10-week fractional engagement with a pediatric health startup, I built the roadmap with the cofounders: intake first, then the patient portal, for the most impact per engineering hour. Then I delivered both, with specs ready weeks before engineering needed them.</ExampleCard>
                     </div>
                     <p className={styles.or}>or</p>
                     <div>
                       <h4 className={styles.dish}>Solve one&nbsp;problem</h4>
                       <p className={styles.desc}>
-                        You already know the problem. I <Example id="one-problem" trigger="take it on as a fixed-scope project">In a fractional engagement with a pediatric health startup, I took on one problem: referred families dropping off the intake form. The redesign shipped with one part-time engineer.</Example>, usually under 2&nbsp;months.
+                        You already know the problem. I <Example id="one-problem" trigger="take it on as a fixed-scope project" punctuation="," />{" "}usually under 2&nbsp;months.
                       </p>
+                      <ExampleCard id="one-problem">In a fractional engagement with a pediatric health startup, I took on one problem: referred families dropping off the intake form. The redesign shipped with one part-time engineer.</ExampleCard>
                     </div>
                   </div>
                 </div>

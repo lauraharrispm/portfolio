@@ -125,6 +125,7 @@
 
 .exampleTrigger {
   display: inline;
+  max-width: 100%;
   appearance: none;
   padding: 0;
   border: 0;
@@ -136,13 +137,15 @@
   white-space: normal;
   vertical-align: baseline;
   cursor: help;
+}
+.triggerText {
   text-decoration: underline dotted;
   text-decoration-color: var(--coral);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-.exampleTrigger:hover,
-.exampleTrigger:focus-visible { text-decoration-style: solid; }
+.exampleTrigger:hover .triggerText,
+.exampleTrigger:focus-visible .triggerText { text-decoration-style: solid; }
 .exampleTrigger:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 2px; }
 .srOnly {
   position: absolute;
