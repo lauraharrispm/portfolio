@@ -83,6 +83,6 @@
 
   .inner {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: var(--section-heading-gap-mobile);
   }
 }

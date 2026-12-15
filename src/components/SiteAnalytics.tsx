@@ -8,16 +8,10 @@ export default function SiteAnalytics() {
       if (!link) return;
       const href = link.getAttribute("href") ?? "";
       const section = link.closest("section")?.id;
-      const location = section
-        ? section === "how"
-          ? "how_i_work"
-          : section
-        : link.closest("footer")
-          ? "footer"
-          : "nav";
+      const location = section ?? (link.closest("footer") ? "footer" : "nav");
       if (href.startsWith("#work-"))
         setProjectEntry(
-          section === "services" ? "services_example" : "internal_link",
+          section === "process" ? "process_example" : "internal_link",
         );
       if (href === "#book")
         trackEvent("booking_cta_click", {
@@ -65,7 +59,7 @@ export default function SiteAnalytics() {
       },
       { threshold: [0, 0.5, 1] },
     );
-    for (const id of ["ask", "services", "how", "work", "book"]) {
+    for (const id of ["ask", "fit", "process", "work", "book"]) {
       const heading = document.querySelector(`#${id} h2`);
       if (heading) observer.observe(heading);
     }

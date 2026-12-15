@@ -255,7 +255,7 @@
 /* ─── Mobile: no device frame, the thread sits on a plain card ─────── */
 @media (max-width: 768px) {
   .recs { padding-block: var(--section-padding-v-mobile) var(--band-gap-mobile); }
-  .recsInner { grid-template-columns: 1fr; gap: 20px; }
+  .recsInner { grid-template-columns: 1fr; gap: var(--section-heading-gap-mobile); }
   .phoneWrap { display: block; }
   .phone { width: 100%; height: auto; padding: 0; border-radius: var(--card-radius); background: none; box-shadow: none; }
   .screen { border-radius: var(--card-radius); border: var(--card-border); overflow: visible; }

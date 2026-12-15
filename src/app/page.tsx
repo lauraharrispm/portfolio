@@ -1,8 +1,8 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import AskChat from "@/components/AskChat";
-import Services from "@/components/Services";
-import HowIWork from "@/components/HowIWork";
+import FounderSituations from "@/components/FounderSituations";
+import EngagementMenu from "@/components/EngagementMenu";
 import WorkSummary from "@/components/WorkSummary";
 import Recommendations from "@/components/Recommendations";
 import FAQ from "@/components/FAQ";
@@ -20,8 +20,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Services />
-        <HowIWork />
+        <FounderSituations />
+        <EngagementMenu />
         <WorkSummary />
         <FAQ />
         {chatEnabled && <AskChat />}

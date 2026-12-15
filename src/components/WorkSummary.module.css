@@ -319,12 +319,16 @@
   }
 
   .heading {
-    margin-bottom: 32px;
+    margin-bottom: var(--section-heading-gap-mobile);
   }
 
   .stackItem {
     position: static;
     padding-bottom: 12px;
+  }
+
+  .stackItem:last-child {
+    padding-bottom: 0;
   }
 
   .card {
