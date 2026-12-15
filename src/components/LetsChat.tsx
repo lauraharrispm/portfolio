@@ -183,7 +183,7 @@ export default function LetsChat() {
                   <span>Have a product people already use</span>
                 </li>
                 <li>
-                  <span>Have engineers scoping their own work or waiting on decisions</span>
+                  <span>Have engineers I can build&nbsp;with</span>
                 </li>
               </ul>
             </div>
