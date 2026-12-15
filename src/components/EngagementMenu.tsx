@@ -43,14 +43,14 @@ export default function EngagementMenu() {
             <div className={`${styles.panel} ${styles.left}`} data-menu-panel="0">
               <div className={styles.face} data-menu-face>
                 <div className={styles.inner} data-menu-inner>
-                  <p className={styles.course}>Appetizer</p>
+                  <p className={styles.course}>Start</p>
                   <h3 className={styles.title}>Every engagement starts with a paid <span className={styles.nowrap}>2-week trial</span></h3>
                   <p className={styles.desc}>
                     I dig through your data and talk to your customers until the mess is clear, then define and prioritize the problems worth solving. Even if we’re not a fit, you keep the&nbsp;findings.
                     <Example id="trial" caseStudy>At a pediatric health startup, about a third of referred families dropped off on the first step. Digging in showed why: insurance questions they couldn’t answer, on a form that didn’t know what care they needed.</Example>
                   </p>
                   <div className={styles.bread}>
-                    <h4 className={styles.dish}>Bread and butter, always&nbsp;included</h4>
+                    <h4 className={styles.dish}>Always&nbsp;included</h4>
                     <p>{keepLastWords("I prototype early, ship with your engineers, and measure what moved. Your team learns as we go, and I check everything before it reaches you, AI output included.")}</p>
                   </div>
                 </div>
@@ -62,7 +62,7 @@ export default function EngagementMenu() {
             <div className={`${styles.panel} ${styles.middle}`} data-menu-panel="1">
               <div className={styles.face} data-menu-face>
                 <div className={styles.inner} data-menu-inner>
-                  <p className={styles.course}>Main course</p>
+                  <p className={styles.course}>Build</p>
                   <h3 className={styles.title}>Choose what comes&nbsp;next</h3>
                   <div className={styles.options}>
                     <div>
@@ -88,7 +88,7 @@ export default function EngagementMenu() {
             <div className={`${styles.panel} ${styles.right}`} data-menu-panel="2">
               <div className={styles.face} data-menu-face>
                 <div className={styles.inner} data-menu-inner>
-                  <p className={styles.course}>Dessert</p>
+                  <p className={styles.course}>After</p>
                   <h3 className={styles.title}>Impact that compounds after we&nbsp;wrap</h3>
                   <p className={styles.desc}>{keepLastWords("The roadmap, specs, and metrics. Systems that keep running after I step back, like a growth review rhythm and a backlog your team can run. And help hiring your full-time PM when it’s time.")}</p>
                   <a className={styles.cta} href="#book" onClick={() => trackEvent("cta_click", { cta_label: "lets_chat", cta_location: "process" })}>
@@ -102,7 +102,7 @@ export default function EngagementMenu() {
           </div>
         </div>
         <nav className={styles.courses} aria-label="Menu courses">
-          {["Appetizer", "Main course", "Dessert"].map((course, index) => (
+          {["Start", "Build", "After"].map((course, index) => (
             <button key={course} type="button" data-menu-dot={index} aria-label={course}
               aria-current={index === 0 ? "true" : "false"}>{course}</button>
           ))}
