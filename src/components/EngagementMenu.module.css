@@ -31,7 +31,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  min-height: min(560px, 68vh);
+  min-height: min(480px, 68vh);
   transform-style: preserve-3d;
 }
 
@@ -48,7 +48,7 @@
 .inner {
   position: relative;
   height: 100%;
-  padding: 40px 36px 36px;
+  padding: 32px 36px;
   display: flex;
   flex-direction: column;
 }
@@ -122,11 +122,6 @@
 .or { margin: 14px 0; font-family: var(--font-headline); font-style: italic; font-size: 1.0625rem; line-height: 1; color: var(--charcoal-muted); }
 .bread { margin-top: 32px; }
 .bread p { font-size: .8125rem; line-height: 1.6; color: var(--charcoal-muted); text-wrap: pretty; }
-.quoteBlock { margin-top: auto; padding-top: 8px; margin-bottom: 24px; }
-.quote { font-family: var(--font-headline); font-style: italic; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
-.who { display: block; margin-top: 8px; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--charcoal-muted); font-style: normal; }
-.who a { text-decoration: none; text-underline-offset: 3px; }
-.who a:hover, .who a:focus-visible { color: var(--menu-coral-text); text-decoration: underline; }
 
 .mark {
   position: relative;
@@ -191,11 +186,10 @@
   .menu { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 12px; }
   .left, .right { transform: none; animation: none; }
   .face, .left > .face, .right > .face { border: var(--card-border); border-radius: var(--card-radius); }
-  .inner { padding: 28px 24px; }
+  .inner { padding: 24px; }
   .back, .flash { display: none; }
-  .quoteBlock { margin-top: 36px; padding-top: 0; }
   .mark::after { inset: -12px -10px; }
-  .bread { margin-top: 28px; }
+  .bread { margin-top: 24px; }
 
   .section[data-pinned] { height: 300svh; padding: 0; }
   .section[data-pinned] .pinbox {

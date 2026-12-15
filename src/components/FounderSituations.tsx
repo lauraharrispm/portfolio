@@ -31,7 +31,7 @@ function keepLastWords(text: string) {
 
 export default function FounderSituations() {
   return (
-    <section id="services" className={styles.section} aria-labelledby="situations-heading">
+    <section id="fit" className={styles.section} aria-labelledby="situations-heading">
       <div className="container">
         <h2 id="situations-heading" className={styles.heading}>
           When founders bring me&nbsp;in

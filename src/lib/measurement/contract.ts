@@ -28,7 +28,8 @@ const enumFields: Record<string, readonly string[]> = {
   input_source: ["free_text", "starter_example", "go_deeper", "go_sideways"],
   action_kind: ["deeper", "sideways", "book_call", "case_study"],
   intent: ["browsing", "evaluating", "ready"],
-  section_id: ["ask", "services", "how", "work", "book"],
+  // Keep legacy IDs valid for in-flight events from the previous release.
+  section_id: ["ask", "fit", "process", "work", "book", "services", "how"],
   booking_status: ["accepted", "pending", "confirmed", "unknown"],
   contact_method: ["email", "linkedin"],
   traffic_source: ["direct", "linkedin", "google", "other"],

@@ -53,18 +53,18 @@ export default function Nav() {
         {/* Desktop links */}
         <ul className={styles.links}>
           <li>
-            <a href="#services" onClick={() => trackNav("services", "nav_desktop")}>
-              What I do
+            <a href="#fit" onClick={() => trackNav("fit", "nav_desktop")}>
+              Fit
             </a>
           </li>
           <li>
-            <a href="#how" onClick={() => trackNav("how_i_work", "nav_desktop")}>
-              How I work
+            <a href="#process" onClick={() => trackNav("process", "nav_desktop")}>
+              Process
             </a>
           </li>
           <li>
             <a href="#work" onClick={() => trackNav("work", "nav_desktop")}>
-              Recent work
+              Work
             </a>
           </li>
           <li>
@@ -107,24 +107,24 @@ export default function Nav() {
           <ul>
             <li>
               <a
-                href="#services"
+                href="#fit"
                 onClick={() => {
                   close();
-                  trackNav("services", "nav_mobile");
+                  trackNav("fit", "nav_mobile");
                 }}
               >
-                What I do
+                Fit
               </a>
             </li>
             <li>
               <a
-                href="#how"
+                href="#process"
                 onClick={() => {
                   close();
-                  trackNav("how_i_work", "nav_mobile");
+                  trackNav("process", "nav_mobile");
                 }}
               >
-                How I work
+                Process
               </a>
             </li>
             <li>
@@ -135,7 +135,7 @@ export default function Nav() {
                   trackNav("work", "nav_mobile");
                 }}
               >
-                Recent work
+                Work
               </a>
             </li>
             <li>

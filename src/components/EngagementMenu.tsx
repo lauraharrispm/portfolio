@@ -35,7 +35,7 @@ export default function EngagementMenu() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="how" className={styles.section} aria-labelledby="menu-heading">
+    <section ref={sectionRef} id="process" className={styles.section} aria-labelledby="menu-heading">
       <div className={styles.pinbox} data-menu-pinbox>
         <h2 id="menu-heading" className={styles.heading}>How we work&nbsp;together</h2>
         <div className={styles.stage} data-menu-stage>
@@ -68,7 +68,7 @@ export default function EngagementMenu() {
                     <div>
                       <h4 className={styles.dish}>Build the&nbsp;roadmap</h4>
                       <p className={styles.desc}>
-                        I shape it with you, then deliver it, <span className={styles.nowrap}>1 to 3</span> days a week, usually for 2 months or&nbsp;more.
+                        I shape it with you, then deliver it. I work <span className={styles.nowrap}>1 to 3 days</span>{" "}a week, usually for 2 months or&nbsp;more.
                         <Example id="roadmap">In a 10-week fractional engagement with a pediatric health startup, I built the roadmap with the cofounders: intake first, then the patient portal, for the most impact per engineering hour. Then I delivered both, with specs ready weeks before engineering needed them.</Example>
                       </p>
                     </div>
@@ -81,10 +81,6 @@ export default function EngagementMenu() {
                       </p>
                     </div>
                   </div>
-                  <blockquote className={styles.quoteBlock}>
-                    <p className={styles.quote}>{keepLastWords("“Laura really gets the full picture and can translate and build on complex concepts effortlessly.”")}</p>
-                    <cite className={styles.who}><a href="https://www.linkedin.com/in/baumanlaura" target="_blank" rel="noopener noreferrer">Lo Bauman</a></cite>
-                  </blockquote>
                 </div>
               </div>
             </div>
@@ -95,7 +91,7 @@ export default function EngagementMenu() {
                   <p className={styles.course}>Dessert</p>
                   <h3 className={styles.title}>Impact that compounds after we&nbsp;wrap</h3>
                   <p className={styles.desc}>{keepLastWords("The roadmap, specs, and metrics. Systems that keep running after I step back, like a growth review rhythm and a backlog your team can run. And help hiring your full-time PM when it’s time.")}</p>
-                  <a className={styles.cta} href="#book" onClick={() => trackEvent("cta_click", { cta_label: "book_intro_call", cta_location: "menu" })}>
+                  <a className={styles.cta} href="#book" onClick={() => trackEvent("cta_click", { cta_label: "book_intro_call", cta_location: "process" })}>
                     Book an intro call <span aria-hidden="true">→</span>
                   </a>
                 </div>

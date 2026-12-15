@@ -10,6 +10,8 @@ Owner browser exclusion: visit `https://www.lauraharrispm.com/?measurement=inter
 
 The head GA bootstrap queues early events. Automatic page/history views remain controlled by GA enhanced measurement; custom events do not manually add page views. Section exposure means half of the section heading visible for one second. This works for sections taller than the viewport.
 
+Homepage section IDs: `fit` and `process` replace `services` and `how`. Both desktop and mobile navigation use `fit`, `process`, `work`, `faq`, and `references` for CTA labels. Section exposure uses the new IDs; legacy IDs remain accepted for in-flight events. Menu CTA location is `process`, and its case study entry source is `process_example`.
+
 Events: section_view, cta_click (legacy), booking_cta_click, contact_click, project_open; chat_start, chat_message_sent, chat_response_received, chat_response_displayed, chat_source_cited, chat_action_shown, chat_action_click, chat_clear, chat_limit_reached, chat_error; booking_widget_ready, booking_widget_error, booking_created. Server-only chat_request_completed records actual processing outcomes.
 
 A visible response is not evidence that it was read. Input sources distinguish free_text, starter_example, go_deeper, and go_sideways. Cited sources are model citations, not an independent classifier of visitor questions. Action impressions require at least half the suggestion group visible. Each answer's action IDs contain turn, position, and kind, and can be joined using conversation/request IDs.
