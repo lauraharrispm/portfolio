@@ -37,7 +37,7 @@ export default function EngagementMenu() {
   return (
     <section ref={sectionRef} id="how" className={styles.section} aria-labelledby="menu-heading">
       <div className={styles.pinbox} data-menu-pinbox>
-        <h2 id="menu-heading" className={styles.heading}>How we’d work&nbsp;together</h2>
+        <h2 id="menu-heading" className={styles.heading}>How we work&nbsp;together</h2>
         <div className={styles.stage} data-menu-stage>
           <div className={styles.menu} data-menu>
             <div className={`${styles.panel} ${styles.left}`} data-menu-panel="0">

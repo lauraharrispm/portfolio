@@ -421,7 +421,7 @@
   }
 
   .emptyState > .heading {
-    margin-bottom: 28px;
+    margin-bottom: var(--section-heading-gap-mobile);
   }
 
   /* No room for a side column next to the centered heading on a phone,

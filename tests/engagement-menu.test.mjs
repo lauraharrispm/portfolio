@@ -50,6 +50,7 @@ function controllerFixture({ mobile = true, reduced = false } = {}) {
   const face = new Element();
   const menu = new Element();
   const pinbox = new Element();
+  pinbox.offsetHeight = 700;
   const panels = [new Element(), new Element(), new Element()];
   const dots = [new Element(), new Element(), new Element()];
   const section = new Element();

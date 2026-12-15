@@ -158,7 +158,9 @@ export function setupEngagementMenu(section: HTMLElement) {
   function geometry() {
     return {
       top: section.getBoundingClientRect().top + scrollY - navHeight(),
-      length: section.offsetHeight - (innerHeight - navHeight()),
+      // Measure the natural sticky box so its entry and release retain the
+      // same section spacing as the rest of the mobile page.
+      length: Math.max(1, section.offsetHeight - pinbox.offsetHeight),
     };
   }
   function progress() { const g = geometry(); return (scrollY - g.top) / g.length; }

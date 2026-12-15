@@ -21,6 +21,7 @@
   --max-width: 1200px;
   --section-padding-v: 44px;
   --section-padding-v-mobile: 28px;
+  --section-heading-gap-mobile: 24px;
   /* Space inside the hero band's bottom, and on each side of the
      Let's chat band's top edge. */
   --band-gap: calc(var(--section-padding-v) * 2);

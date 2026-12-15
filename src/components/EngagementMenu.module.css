@@ -186,8 +186,8 @@
 .courses { display: none; }
 
 @media (max-width: 900px) {
-  .section { padding: 32px 20px 40px; }
-  .heading { font-size: 2.25rem; margin-bottom: 24px; }
+  .section { padding: var(--section-padding-v-mobile) 20px; }
+  .heading { font-size: 2.25rem; margin-bottom: var(--section-heading-gap-mobile); }
   .menu { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 12px; }
   .left, .right { transform: none; animation: none; }
   .face, .left > .face, .right > .face { border: var(--card-border); border-radius: var(--card-radius); }
@@ -201,12 +201,11 @@
   .section[data-pinned] .pinbox {
     position: sticky;
     top: var(--nav-height);
-    height: calc(100svh - var(--nav-height));
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     overflow: hidden;
-    padding: 12px 0 8px;
+    padding: var(--section-padding-v-mobile) 0;
   }
   .section[data-pinned] .heading { padding: 0 12px; flex-shrink: 0; }
   .section[data-pinned] .stage { perspective: 1100px; width: 100%; max-width: none; }
