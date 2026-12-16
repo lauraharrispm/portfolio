@@ -46,7 +46,10 @@ function ExampleCard({ id, children, caseStudy = false }: {
 export default function EngagementMenu() {
   const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (sectionRef.current) return setupEngagementMenu(sectionRef.current);
+    if (sectionRef.current)
+      return setupEngagementMenu(sectionRef.current, (open) =>
+        trackEvent("process_example_open", open),
+      );
   }, []);
 
   return (
@@ -55,7 +58,7 @@ export default function EngagementMenu() {
         <h2 id="menu-heading" className={styles.heading}>How we work&nbsp;together</h2>
         <div className={styles.steps} data-process-steps>
           <div className={styles.rail} data-process-rail aria-hidden="true" />
-          <div className={styles.step} data-process-step>
+          <div className={styles.step} data-process-step="start">
             <p className={styles.marker}><span className={styles.course}>Start</span></p>
             <h3 className={styles.title}>Every engagement starts with a paid <span className={styles.nowrap}>2-week trial</span></h3>
             <p className={styles.desc}>
@@ -68,7 +71,7 @@ export default function EngagementMenu() {
             </div>
           </div>
 
-          <div className={styles.step} data-process-step>
+          <div className={styles.step} data-process-step="build">
             <p className={styles.marker}><span className={styles.course}>Build</span></p>
             <h3 className={styles.title}>Pick how we&nbsp;build</h3>
             <div className={styles.options}>
@@ -90,7 +93,7 @@ export default function EngagementMenu() {
             </div>
           </div>
 
-          <div className={styles.step} data-process-step>
+          <div className={styles.step} data-process-step="grow">
             <p className={styles.marker}><span className={styles.course}>Grow</span></p>
             <h3 className={styles.title}>Impact that compounds after we&nbsp;wrap</h3>
             <p className={styles.desc} data-process-grow-body>{keepLastWords("The roadmap, specs, and metrics. Systems that keep running after I step back, like a growth review rhythm and a backlog your team can run. And help hiring your full-time PM when it’s time.")}</p>

@@ -8,7 +8,7 @@ const output = ts.transpileModule(fs.readFileSync("src/components/engagement-men
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 
-function controllerFixture({ mobile = true, reduced = false, examples = false } = {}) {
+function controllerFixture({ mobile = true, reduced = false, examples = false, opens = [] } = {}) {
   class Element extends EventTarget {
     attrs = new Map();
     inert = false;
@@ -36,6 +36,7 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
   const stage = new Element();
   const panels = [new Element(), new Element(), new Element()];
   panels.forEach((panel, index) => { panel.offsetLeft += index * 339.6; });
+  panels[0].setAttribute("data-process-step", "start");
   const dots = [new Element(), new Element(), new Element()];
   const section = new Element();
   const inner = new Element();
@@ -54,7 +55,7 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
     matchMedia: query => query.includes("reduced-motion") ? reduceQuery : mobileQuery,
     scrollTo() { assert.fail("carousel must never move the vertical page"); },
   });
-  const doc = Object.assign(new EventTarget(), { fonts: { ready: Promise.resolve() } });
+  const doc = Object.assign(new EventTarget(), { fonts: { ready: Promise.resolve() }, visibilityState: "visible" });
   const controllerModule = { exports: {} };
   const frames = [];
   vm.runInNewContext(output, {
@@ -64,7 +65,7 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
     innerWidth: 390, innerHeight: 844, getComputedStyle: () => ({ getPropertyValue: () => "64" }),
     setTimeout, clearTimeout, requestAnimationFrame: callback => { frames.push(callback); return frames.length; }, cancelAnimationFrame() {},
   });
-  const dispose = controllerModule.exports.setupEngagementMenu(section);
+  const dispose = controllerModule.exports.setupEngagementMenu(section, open => opens.push(open));
   const flush = () => { while (frames.length) frames.shift()(); };
   return { section, panels, dots, stage, win, doc, button, pop, reduceQuery, dispose, flush };
 }
@@ -128,5 +129,63 @@ test("mouse hover opens the example, and leaving it closes after the hover bridg
     }
     await new Promise(resolve => setTimeout(resolve, 240));
     assert.ok(!fixture.pop.attrs.has("data-open"));
+  } finally { fixture.dispose(); }
+});
+
+test("a touch tap that also focuses records one example open, and each reopen records another", async () => {
+  const opens = [];
+  const fixture = controllerFixture({ examples: true, opens });
+  try {
+    const tap = () => {
+      const pointer = new Event("pointerdown");
+      Object.defineProperty(pointer, "pointerType", { value: "touch" });
+      fixture.button.dispatchEvent(pointer);
+      fixture.button.focus();
+      fixture.button.dispatchEvent(new Event("click"));
+    };
+    tap();
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    assert.equal(opens.length, 1);
+    assert.deepEqual({ ...opens[0] }, {
+      section_id: "process",
+      step_id: "start",
+      example_id: "fixture-example",
+      interaction_method: "tap",
+    });
+    fixture.button.dispatchEvent(new Event("click")); // closes; no event
+    tap();
+    assert.equal(opens.length, 2);
+  } finally { fixture.dispose(); }
+});
+
+test("keyboard activation records a keyboard open", () => {
+  const opens = [];
+  const fixture = controllerFixture({ examples: true, opens });
+  try {
+    const press = new Event("keydown", { cancelable: true });
+    Object.defineProperty(press, "key", { value: "Enter" });
+    fixture.button.dispatchEvent(press);
+    assert.equal(opens.length, 1);
+    assert.equal(opens[0].interaction_method, "keyboard");
+  } finally { fixture.dispose(); }
+});
+
+test("a passing hover records nothing; a hover that stays open a second records once", async () => {
+  const opens = [];
+  const fixture = controllerFixture({ examples: true, opens });
+  const hover = type => {
+    const event = new Event(type);
+    Object.defineProperty(event, "pointerType", { value: "mouse" });
+    fixture.button.dispatchEvent(event);
+  };
+  try {
+    hover("pointerenter");
+    hover("pointerleave");
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    assert.equal(opens.length, 0);
+    hover("pointerenter");
+    await new Promise(resolve => setTimeout(resolve, 1050));
+    assert.equal(opens.length, 1);
+    assert.equal(opens[0].interaction_method, "hover");
   } finally { fixture.dispose(); }
 });

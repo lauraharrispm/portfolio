@@ -39,7 +39,14 @@ export default function Nav() {
             className={styles.wordmark}
             onClick={() => {
               close();
-              trackNav("wordmark", "nav_desktop");
+              // The wordmark is shared; label it by which nav is showing
+              // (hamburger below 1200px, matching Nav.module.css).
+              trackNav(
+                "wordmark",
+                window.matchMedia("(max-width: 1199px)").matches
+                  ? "nav_mobile"
+                  : "nav_desktop",
+              );
             }}
           >
             Laura Harris
@@ -51,7 +58,7 @@ export default function Nav() {
         </div>
 
         {/* Desktop links */}
-        <ul className={styles.links}>
+        <ul className={styles.links} data-analytics-location="nav_desktop">
           <li>
             <a href="#fit" onClick={() => trackNav("fit", "nav_desktop")}>
               Fit
@@ -103,7 +110,7 @@ export default function Nav() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className={styles.drawer}>
+        <div className={styles.drawer} data-analytics-location="nav_mobile">
           <ul>
             <li>
               <a
