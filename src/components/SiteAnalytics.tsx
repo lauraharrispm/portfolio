@@ -8,7 +8,11 @@ export default function SiteAnalytics() {
       if (!link) return;
       const href = link.getAttribute("href") ?? "";
       const section = link.closest("section")?.id;
-      const location = section ?? (link.closest("footer") ? "footer" : "nav");
+      // Nav links sit outside any section; their container says which nav.
+      const location =
+        section ??
+        link.closest("[data-analytics-location]")?.getAttribute("data-analytics-location") ??
+        (link.closest("footer") ? "footer" : "nav");
       if (href.startsWith("#work-"))
         setProjectEntry(
           section === "process" ? "process_example" : "internal_link",
@@ -30,6 +34,15 @@ export default function SiteAnalytics() {
         });
     };
     document.addEventListener("click", click, true);
+    // toggle doesn't bubble, so listen in the capture phase. Native details
+    // also toggle from the keyboard; only opening counts.
+    const toggle = (event: Event) => {
+      const details = event.target as HTMLElement;
+      if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+      const faqId = details.dataset.faqId;
+      if (faqId) trackEvent("faq_open", { section_id: "faq", faq_id: faqId });
+    };
+    document.addEventListener("toggle", toggle, true);
     const timers = new Map<Element, ReturnType<typeof setTimeout>>();
     const seen = new Set<Element>();
     // Observe headings: large sections can exceed a viewport and never be 50% visible.
@@ -59,7 +72,7 @@ export default function SiteAnalytics() {
       },
       { threshold: [0, 0.5, 1] },
     );
-    for (const id of ["ask", "fit", "process", "work", "book"]) {
+    for (const id of ["ask", "fit", "process", "work", "faq", "references", "book"]) {
       const heading = document.querySelector(`#${id} h2`);
       if (heading) observer.observe(heading);
     }
@@ -72,6 +85,7 @@ export default function SiteAnalytics() {
       observer.disconnect();
       timers.forEach(clearTimeout);
       document.removeEventListener("click", click, true);
+      document.removeEventListener("toggle", toggle, true);
       document.removeEventListener("visibilitychange", flush);
       window.removeEventListener("pagehide", flushEvents);
     };

@@ -2,7 +2,19 @@ const clamp = (value: number, low: number, high: number) => Math.max(low, Math.m
 
 // Scoped listeners are disposed on React remounts. There is no scroll container,
 // pinning, or fold state: the page always uses its native vertical flow.
-export function setupEngagementMenu(section: HTMLElement) {
+export type ExampleOpen = {
+  section_id: "process";
+  step_id: string;
+  example_id: string;
+  interaction_method: "hover" | "focus" | "tap" | "keyboard";
+};
+
+// onExampleOpen is injected (EngagementMenu passes trackEvent) so this
+// controller stays free of imports and testable on its own.
+export function setupEngagementMenu(
+  section: HTMLElement,
+  onExampleOpen: (open: ExampleOpen) => void = () => {},
+) {
   const steps = section.querySelector<HTMLElement>("[data-process-steps]")!;
   const items = [...section.querySelectorAll<HTMLElement>("[data-process-step]")];
   const growBody = section.querySelector<HTMLElement>("[data-process-grow-body]")!;
@@ -14,15 +26,37 @@ export function setupEngagementMenu(section: HTMLElement) {
     target.addEventListener(type, handler);
     cleanup.push(() => target.removeEventListener(type, handler));
   };
-  let current: { button: HTMLElement; pop: HTMLElement } | null = null;
+  let current: { button: HTMLElement; pop: HTMLElement; tracked: boolean } | null = null;
+  let dwellTimer: ReturnType<typeof setTimeout> | undefined;
   let pinnedExample = false;
   let quietFocus = false;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
   let observer: IntersectionObserver | undefined;
   let disposed = false;
 
+  // One process_example_open per closed-to-open transition. Taps and
+  // keyboard opens count right away; hover and focus only count once the
+  // example has stayed open for a second, so a passing cursor isn't a view.
+  function recordOpen(button: HTMLElement, method: ExampleOpen["interaction_method"]) {
+    if (current?.button !== button || current.tracked) return;
+    current.tracked = true;
+    onExampleOpen({
+      section_id: "process",
+      step_id: button.closest("[data-process-step]")?.getAttribute("data-process-step") ?? "",
+      example_id: (button.getAttribute("aria-controls") ?? "").replace(/^menu-example-/, ""),
+      interaction_method: method,
+    });
+  }
+  function recordAfterDwell(button: HTMLElement, method: "hover" | "focus") {
+    clearTimeout(dwellTimer);
+    dwellTimer = setTimeout(() => {
+      if (document.visibilityState === "visible") recordOpen(button, method);
+    }, 1000);
+  }
+
   function hide(refocus = false) {
     clearTimeout(hideTimer);
+    clearTimeout(dwellTimer);
     if (!current) return;
     const { button, pop } = current;
     pop.removeAttribute("data-open");
@@ -66,7 +100,7 @@ export function setupEngagementMenu(section: HTMLElement) {
     place(button, pop);
     pop.setAttribute("data-open", "");
     button.setAttribute("aria-expanded", "true");
-    current = { button, pop };
+    current = { button, pop, tracked: false };
   }
   function hideLater() {
     if (pinnedExample) return;
@@ -77,7 +111,11 @@ export function setupEngagementMenu(section: HTMLElement) {
   for (const button of marks) {
     let pointerType = "";
     const pop = section.querySelector<HTMLElement>(`#${button.getAttribute("aria-controls")}`)!;
-    listen(button, "pointerenter", (event) => { if ((event as PointerEvent).pointerType === "mouse") show(button); });
+    listen(button, "pointerenter", (event) => {
+      if ((event as PointerEvent).pointerType !== "mouse") return;
+      show(button);
+      recordAfterDwell(button, "hover");
+    });
     listen(button, "pointerleave", (event) => { if ((event as PointerEvent).pointerType === "mouse") hideLater(); });
     listen(button, "pointerdown", (event) => { pointerType = (event as PointerEvent).pointerType; });
     listen(button, "keydown", (event) => {
@@ -87,13 +125,20 @@ export function setupEngagementMenu(section: HTMLElement) {
     });
     listen(button, "focus", () => {
       button.closest("[data-process-step]")?.setAttribute("data-visible", "");
-      if (!quietFocus) show(button);
+      if (quietFocus) return;
+      show(button);
+      recordAfterDwell(button, "focus");
     });
     listen(button, "click", (event) => {
       event.stopPropagation();
       if (pointerType === "mouse") return;
       if (current?.button === button && pinnedExample) hide();
-      else { show(button); pinnedExample = true; }
+      else {
+        show(button);
+        pinnedExample = true;
+        // Keyboard Enter/Space arrive here via button.click() with no pointer.
+        recordOpen(button, pointerType ? "tap" : "keyboard");
+      }
     });
     listen(pop, "pointerenter", () => clearTimeout(hideTimer));
     listen(pop, "pointerleave", hideLater);

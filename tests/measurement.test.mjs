@@ -105,3 +105,66 @@ test("preview and local hosts never send production measurement", () => {
   analytics.trackEvent("chat_start", {});
   assert.equal(calls, 0);
 });
+test("new section, FAQ, and process example events accept only bounded IDs", () => {
+  for (const params of [
+    { section_id: "faq" },
+    { section_id: "references" },
+  ])
+    assert.ok(contract.cleanEvent({ name: "section_view", event_id: id, params }));
+  assert.ok(
+    contract.cleanEvent({
+      name: "faq_open",
+      event_id: id,
+      params: { section_id: "faq", faq_id: "startup_fit" },
+    }),
+  );
+  assert.ok(
+    contract.cleanEvent({
+      name: "process_example_open",
+      event_id: id,
+      params: {
+        section_id: "process",
+        step_id: "build",
+        example_id: "one-problem",
+        interaction_method: "tap",
+      },
+    }),
+  );
+  assert.ok(
+    contract.cleanEvent({
+      name: "booking_cta_click",
+      event_id: id,
+      params: { cta_location: "nav_mobile", cta_label: "lets_chat" },
+    }),
+  );
+  for (const params of [
+    { faq_id: "Is my startup a good fit?" },
+    { example_id: "the problems worth solving" },
+    { step_id: "" },
+    { interaction_method: "scroll" },
+  ])
+    assert.equal(
+      contract.cleanEvent({ name: "process_example_open", event_id: id, params }),
+      null,
+    );
+});
+test("FAQ and example IDs on the page match the measurement contract", () => {
+  const enums = {};
+  const src = fs.readFileSync("src/lib/measurement/contract.ts", "utf8");
+  for (const field of ["faq_id", "example_id", "step_id"]) {
+    const match = src.match(new RegExp(`${field}: \\[([^\\]]*)\\]`));
+    enums[field] = [...match[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]).sort();
+  }
+  const faq = fs.readFileSync("src/components/FAQ.tsx", "utf8");
+  const faqIds = [...faq.matchAll(/^\s+id: "([^"]+)"/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(faqIds, enums.faq_id);
+  const menu = fs.readFileSync("src/components/EngagementMenu.tsx", "utf8");
+  const exampleIds = [
+    ...new Set([...menu.matchAll(/<Example id="([^"]+)"/g)].map((m) => m[1])),
+  ].sort();
+  assert.deepEqual(exampleIds, enums.example_id);
+  const stepIds = [...menu.matchAll(/data-process-step="([^"]+)"/g)]
+    .map((m) => m[1])
+    .sort();
+  assert.deepEqual(stepIds, enums.step_id);
+});
