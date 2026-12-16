@@ -1,31 +1,25 @@
-const clamp = (value: number, low = 0, high = 1) => Math.max(low, Math.min(high, value));
+const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
-// The controller is scoped to this section. Its cleanup also runs when React
-// remounts effects in development, so no scroll or document handlers accumulate.
+// Scoped listeners are disposed on React remounts. There is no scroll container,
+// pinning, or fold state: the page always uses its native vertical flow.
 export function setupEngagementMenu(section: HTMLElement) {
-  const menu = section.querySelector<HTMLElement>("[data-menu]")!;
-  const panels = [...section.querySelectorAll<HTMLElement>("[data-menu-panel]")];
-  const dots = [...section.querySelectorAll<HTMLButtonElement>("[data-menu-dot]")];
-  const marks = [...section.querySelectorAll<HTMLButtonElement>("[data-menu-mark]")];
-  const stage = section.querySelector<HTMLElement>("[data-menu-stage]")!;
+  const steps = section.querySelector<HTMLElement>("[data-process-steps]")!;
+  const items = [...section.querySelectorAll<HTMLElement>("[data-process-step]")];
+  const growBody = section.querySelector<HTMLElement>("[data-process-grow-body]")!;
+  const marks = [...section.querySelectorAll<HTMLElement>("[data-menu-mark]")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 900px)");
   const cleanup: (() => void)[] = [];
-  const listen = (target: EventTarget, type: string, handler: EventListener, options?: AddEventListenerOptions) => {
-    target.addEventListener(type, handler, options);
-    cleanup.push(() => target.removeEventListener(type, handler, options));
+  const listen = (target: EventTarget, type: string, handler: EventListener) => {
+    target.addEventListener(type, handler);
+    cleanup.push(() => target.removeEventListener(type, handler));
   };
-  let current: { button: HTMLButtonElement; pop: HTMLElement } | null = null;
+  let current: { button: HTMLElement; pop: HTMLElement } | null = null;
   let pinnedExample = false;
   let quietFocus = false;
-  let pointerType = "";
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
-  let openingTimer: ReturnType<typeof setTimeout> | undefined;
-  let frame = 0;
-  let opened = false;
   let observer: IntersectionObserver | undefined;
-  let selected = 0;
-  const navHeight = () => parseFloat(getComputedStyle(section).getPropertyValue("--nav-height")) || 64;
+  let disposed = false;
 
   function hide(refocus = false) {
     clearTimeout(hideTimer);
@@ -33,7 +27,7 @@ export function setupEngagementMenu(section: HTMLElement) {
     const { button, pop } = current;
     pop.removeAttribute("data-open");
     button.setAttribute("aria-expanded", "false");
-    button.closest("[data-menu-panel]")?.removeAttribute("data-lift");
+    button.closest("[data-process-step]")?.removeAttribute("data-lift");
     current = null;
     pinnedExample = false;
     if (refocus) {
@@ -43,35 +37,37 @@ export function setupEngagementMenu(section: HTMLElement) {
     }
   }
 
-  function place(button: HTMLButtonElement, pop: HTMLElement) {
+  function place(button: HTMLElement, pop: HTMLElement) {
     const host = pop.offsetParent as HTMLElement;
     const hostBox = host.getBoundingClientRect();
-    const buttonBox = button.getBoundingClientRect();
-    const innerBox = button.closest("[data-menu-inner]")!.getBoundingClientRect();
+    // A span can wrap: anchor the card to its last line, rather than the
+    // bounding box of the entire phrase.
+    const lines = button.querySelector("span")!.getClientRects();
+    const lastLine = lines[lines.length - 1] || button.getBoundingClientRect();
+    const column = button.closest("[data-process-step]")!.getBoundingClientRect();
     const width = pop.offsetWidth;
     const height = pop.offsetHeight;
-    const minX = Math.max(innerBox.left + 12, 16);
-    const maxX = Math.min(innerBox.right - 12 - width, innerWidth - 16 - width);
-    const x = clamp(buttonBox.left + buttonBox.width / 2 - width / 2, minX, Math.max(minX, maxX));
-    let y = buttonBox.bottom + 10;
-    const bottom = Math.min(innerBox.bottom - 12, innerHeight - 12);
-    if (y + height > bottom) y = Math.max(navHeight() + 8, innerBox.top + 8, buttonBox.top - 10 - height);
+    const minX = Math.max(column.left, 20);
+    const maxX = Math.min(column.right - width, innerWidth - 20 - width);
+    const x = clamp(lastLine.left + lastLine.width / 2 - width / 2, minX, Math.max(minX, maxX));
+    let y = lastLine.bottom + 8;
+    const navHeight = parseFloat(getComputedStyle(section).getPropertyValue("--nav-height")) || 64;
+    if (y + height > innerHeight - 12) y = Math.max(navHeight + 8, lastLine.top - 8 - height);
     pop.style.left = `${x - hostBox.left}px`;
     pop.style.top = `${y - hostBox.top}px`;
   }
 
-  function show(button: HTMLButtonElement) {
+  function show(button: HTMLElement) {
     clearTimeout(hideTimer);
     if (current?.button === button) return;
     hide();
     const pop = section.querySelector<HTMLElement>(`#${button.getAttribute("aria-controls")}`)!;
-    button.closest("[data-menu-panel]")?.setAttribute("data-lift", "");
+    button.closest("[data-process-step]")?.setAttribute("data-lift", "");
     place(button, pop);
     pop.setAttribute("data-open", "");
     button.setAttribute("aria-expanded", "true");
     current = { button, pop };
   }
-
   function hideLater() {
     if (pinnedExample) return;
     clearTimeout(hideTimer);
@@ -79,12 +75,20 @@ export function setupEngagementMenu(section: HTMLElement) {
   }
 
   for (const button of marks) {
+    let pointerType = "";
     const pop = section.querySelector<HTMLElement>(`#${button.getAttribute("aria-controls")}`)!;
     listen(button, "pointerenter", (event) => { if ((event as PointerEvent).pointerType === "mouse") show(button); });
     listen(button, "pointerleave", (event) => { if ((event as PointerEvent).pointerType === "mouse") hideLater(); });
     listen(button, "pointerdown", (event) => { pointerType = (event as PointerEvent).pointerType; });
-    listen(button, "keydown", () => { pointerType = ""; });
-    listen(button, "focus", () => { if (!quietFocus) show(button); });
+    listen(button, "keydown", (event) => {
+      pointerType = "";
+      const key = (event as KeyboardEvent).key;
+      if (key === "Enter" || key === " ") { event.preventDefault(); button.click(); }
+    });
+    listen(button, "focus", () => {
+      button.closest("[data-process-step]")?.setAttribute("data-visible", "");
+      if (!quietFocus) show(button);
+    });
     listen(button, "click", (event) => {
       event.stopPropagation();
       if (pointerType === "mouse") return;
@@ -110,112 +114,50 @@ export function setupEngagementMenu(section: HTMLElement) {
     if ((event as KeyboardEvent).key === "Escape" && current) { event.preventDefault(); hide(true); }
   });
 
-  function finishOpening() {
-    clearTimeout(openingTimer);
-    section.removeAttribute("data-folded");
-    section.removeAttribute("data-opening");
-    panels.forEach(panel => { panel.inert = false; });
-  }
-  function open() {
-    if (opened) return;
-    opened = true;
-    section.setAttribute("data-opening", "");
-    openingTimer = setTimeout(finishOpening, 2000);
-    observer?.disconnect();
-  }
-  function observeOpening() {
-    observer?.disconnect();
-    if (opened || reduce.matches || mobile.matches) { finishOpening(); return; }
-    section.setAttribute("data-folded", "");
-    // Nothing printed inside the closed menu should be a hidden tab stop.
-    panels.forEach(panel => { panel.inert = true; });
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.intersectionRatio >= .85 || (entry.isIntersecting && entry.boundingClientRect.top < innerHeight * .15)) open();
-      }
-    }, { threshold: [0, .25, .5, .75, .85, 1] });
-    observer.observe(menu);
-  }
-
-  function select(index: number) {
-    selected = index;
-    dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
-    panels.forEach((panel, i) => { panel.inert = mobile.matches && i !== index; });
-  }
-  function targetLeft(index: number) {
-    const panel = panels[index];
-    return Math.max(0, panel.offsetLeft - (stage.clientWidth - panel.offsetWidth) / 2);
-  }
-  function goTo(index: number, animate = true) {
-    if (!mobile.matches) return;
-    hide();
-    stage.scrollTo({ left: targetLeft(index), top: 0, behavior: animate && !reduce.matches ? "smooth" : "auto" });
-    if (!animate || reduce.matches) select(index);
-  }
-  function render() {
-    frame = 0;
-    if (!mobile.matches) return;
-    const nearest = panels.reduce((best, _panel, index) =>
-      Math.abs(targetLeft(index) - stage.scrollLeft) < Math.abs(targetLeft(best) - stage.scrollLeft) ? index : best, 0);
-    select(nearest);
-  }
-  // Only this local scroll container drives the carousel. Vertical page scroll
-  // stays native and never changes courses or pins the menu to the viewport.
-  listen(stage, "scroll", () => {
-    hide();
-    if (!frame) frame = requestAnimationFrame(render);
-  }, { passive: true });
-  listen(stage, "keydown", (event) => {
-    if (event.target !== stage || !mobile.matches) return;
-    const key = (event as KeyboardEvent).key;
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
-    event.preventDefault();
-    goTo(key === "Home" ? 0 : key === "End" ? 2 : clamp(selected + (key === "ArrowRight" ? 1 : -1), 0, 2));
-  });
-  for (const [index, dot] of dots.entries()) {
-    listen(dot, "click", () => goTo(index));
-    listen(dot, "keydown", (event) => {
-      const key = (event as KeyboardEvent).key;
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
-      event.preventDefault();
-      const target = key === "Home" ? 0 : key === "End" ? 2 : clamp(index + (key === "ArrowRight" ? 1 : -1), 0, 2);
-      dots[target].focus({ preventScroll: true });
-      goTo(target);
-    });
+  function measureRail() {
+    // Layout offsets exclude the entrance transforms, so the rail endpoint
+    // stays at the paragraph even while the Grow step is rising into place.
+    const grow = items[2];
+    const marker = grow.querySelector<HTMLElement>("p")!;
+    const bodyBottom = grow.offsetTop + growBody.offsetTop + growBody.offsetHeight;
+    const dotCenter = grow.offsetTop + marker.offsetTop + marker.offsetHeight / 2;
+    steps.style.setProperty("--railEnd", mobile.matches ? `${Math.max(0, steps.offsetHeight - bodyBottom)}px` : "0px");
+    steps.style.setProperty("--fade", mobile.matches ? `${Math.max(40, (bodyBottom - dotCenter) * .6)}px` : "120px");
   }
   function configure() {
-    hide();
-    finishOpening();
-    section.toggleAttribute("data-carousel", mobile.matches);
-    if (mobile.matches) {
-      stage.setAttribute("role", "region");
-      stage.setAttribute("aria-roledescription", "carousel");
-      stage.setAttribute("aria-labelledby", "menu-heading");
-      stage.tabIndex = 0;
-    } else {
-      for (const name of ["role", "aria-roledescription", "aria-labelledby", "tabindex"]) stage.removeAttribute(name);
-      stage.scrollLeft = 0;
+    observer?.disconnect();
+    measureRail();
+    if (reduce.matches) {
+      section.removeAttribute("data-animate");
+      return;
     }
-    observeOpening();
-    if (mobile.matches) goTo(selected, false);
+    section.setAttribute("data-animate", "");
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-visible", "");
+        steps.setAttribute("data-visible", "");
+        observer?.unobserve(entry.target);
+      }
+    }, { threshold: .15 });
+    if (mobile.matches) items.forEach(item => observer!.observe(item));
+    else observer.observe(steps);
   }
-  listen(window, "resize", configure);
+  listen(window, "resize", () => { measureRail(); if (current) place(current.button, current.pop); });
   listen(mobile, "change", configure);
   listen(reduce, "change", configure);
+  // Observe layout changes, including font loading, without a scroll handler.
+  const resizeObserver = new ResizeObserver(measureRail);
+  resizeObserver.observe(steps);
   configure();
-  let disposed = false;
-  void document.fonts.ready.then(() => { if (!disposed) configure(); });
+  void document.fonts.ready.then(() => { if (!disposed) measureRail(); });
 
   return () => {
     disposed = true;
+    hide();
     cleanup.forEach(dispose => dispose());
     observer?.disconnect();
-    clearTimeout(hideTimer);
-    clearTimeout(openingTimer);
-    cancelAnimationFrame(frame);
-    hide();
-    finishOpening();
-    section.removeAttribute("data-carousel");
-    for (const name of ["role", "aria-roledescription", "aria-labelledby", "tabindex"]) stage.removeAttribute(name);
+    resizeObserver.disconnect();
+    section.removeAttribute("data-animate");
   };
 }

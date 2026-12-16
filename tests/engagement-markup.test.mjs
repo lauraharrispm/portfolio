@@ -42,11 +42,14 @@ function text(node) {
 }
 const tree = expand(loaded.exports.default());
 
-test('phrase punctuation stays inside its button, without changing its accessible name', () => {
+test('phrase punctuation stays inside its inline span trigger, without changing its accessible name', () => {
   const buttons = find(tree, node => node.props['data-menu-mark'] !== undefined);
   assert.equal(buttons.length, 3);
   const punctuation = ['.', '.', ','];
   buttons.forEach((button, index) => {
+    assert.equal(button.type, "span");
+    assert.equal(button.props.role, "button");
+    assert.equal(button.props.tabIndex, 0);
     assert.equal(text(button).trim(), button.props['aria-label'] + punctuation[index]);
   });
 });
