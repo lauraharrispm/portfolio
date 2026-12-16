@@ -17,9 +17,12 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
     clientWidth = 390;
     scrollLeft = 0;
     offsetHeight = 160;
-    style = {};
+    style = { setProperty() {} };
     getBoundingClientRect() { return { left: 31, right: 359, top: 150, bottom: 594, width: 328, height: 444 }; }
-    closest(selector) { return selector === "[data-menu-panel]" ? this.hostPanel : this.hostInner; }
+    closest() { return this.hostPanel; }
+    querySelector() { return this; }
+    getClientRects() { return [this.getBoundingClientRect()]; }
+    click() { this.dispatchEvent(new Event("click")); }
     matches() { return false; }
     contains() { return false; }
     focus() { this.focused = true; this.dispatchEvent(new Event("focus")); }
@@ -43,8 +46,8 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
   button.hostPanel = panels[0];
   button.setAttribute("aria-controls", "fixture-example");
   button.getBoundingClientRect = () => ({ left: 60, right: 260, top: 250, bottom: 274, width: 200, height: 24 });
-  section.querySelector = selector => selector === "[data-menu]" ? menu : selector === "#fixture-example" ? pop : stage;
-  section.querySelectorAll = selector => selector === "[data-menu-panel]" ? panels : selector === "[data-menu-dot]" ? dots : examples ? [button] : [];
+  section.querySelector = selector => selector === "[data-process-steps]" ? menu : selector === "#fixture-example" ? pop : inner;
+  section.querySelectorAll = selector => selector === "[data-process-step]" ? panels : examples ? [button] : [];
   const mobileQuery = Object.assign(new EventTarget(), { matches: mobile });
   const reduceQuery = Object.assign(new EventTarget(), { matches: reduced });
   const win = Object.assign(new EventTarget(), {
@@ -56,6 +59,8 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
   const frames = [];
   vm.runInNewContext(output, {
     module: controllerModule, exports: controllerModule.exports, window: win, document: doc,
+    IntersectionObserver: class { observe() {} unobserve() {} disconnect() {} },
+    ResizeObserver: class { observe() {} disconnect() {} },
     innerWidth: 390, innerHeight: 844, getComputedStyle: () => ({ getPropertyValue: () => "64" }),
     setTimeout, clearTimeout, requestAnimationFrame: callback => { frames.push(callback); return frames.length; }, cancelAnimationFrame() {},
   });
@@ -63,65 +68,6 @@ function controllerFixture({ mobile = true, reduced = false, examples = false } 
   const flush = () => { while (frames.length) frames.shift()(); };
   return { section, panels, dots, stage, win, doc, button, pop, reduceQuery, dispose, flush };
 }
-
-test("vertical page scroll does not change courses or pin the mobile section", () => {
-  const fixture = controllerFixture();
-  try {
-    fixture.flush();
-    assert.ok(fixture.section.attrs.has("data-carousel"));
-    assert.ok(!fixture.section.attrs.has("data-pinned"));
-    fixture.win.dispatchEvent(new Event("scroll"));
-    fixture.flush();
-    assert.ok(Math.abs(fixture.stage.scrollLeft) < 1e-8);
-    assert.deepEqual(fixture.panels.map(panel => panel.inert), [false, true, true]);
-  } finally { fixture.dispose(); }
-});
-
-test("horizontal swipes update dots and expose only the centered course", () => {
-  const fixture = controllerFixture();
-  try {
-    fixture.flush();
-    fixture.stage.scrollLeft = 339.6;
-    fixture.stage.dispatchEvent(new Event("scroll"));
-    fixture.flush();
-    assert.deepEqual(fixture.dots.map(dot => dot.getAttribute("aria-current")), ["false", "true", "false"]);
-    assert.deepEqual(fixture.panels.map(panel => panel.inert), [true, false, true]);
-    fixture.win.dispatchEvent(new Event("resize"));
-    fixture.flush();
-    assert.deepEqual(fixture.panels.map(panel => panel.inert), [true, false, true]);
-  } finally { fixture.dispose(); }
-  assert.ok(fixture.panels.every(panel => !panel.inert));
-});
-
-test("course dots scroll the local carousel and remain functional with reduced motion", () => {
-  const fixture = controllerFixture();
-  try {
-    fixture.flush();
-    fixture.dots[2].dispatchEvent(new Event("click"));
-    fixture.flush();
-    assert.equal(fixture.stage.lastScroll.behavior, "smooth");
-    assert.deepEqual(fixture.panels.map(panel => panel.inert), [true, true, false]);
-    fixture.reduceQuery.matches = true;
-    fixture.reduceQuery.dispatchEvent(new Event("change"));
-    fixture.flush();
-    fixture.dots[0].dispatchEvent(new Event("click"));
-    fixture.flush();
-    assert.equal(fixture.stage.lastScroll.behavior, "auto");
-    assert.equal(fixture.dots[0].getAttribute("aria-current"), "true");
-    assert.ok(fixture.section.attrs.has("data-carousel"));
-  } finally { fixture.dispose(); }
-});
-
-test("desktop reduced motion stays open without carousel semantics", () => {
-  const fixture = controllerFixture({ mobile: false, reduced: true });
-  try {
-    assert.ok(!fixture.section.attrs.has("data-carousel"));
-    assert.ok(!fixture.section.attrs.has("data-folded"));
-    assert.ok(!fixture.stage.attrs.has("aria-roledescription"));
-    assert.ok(fixture.panels.every(panel => !panel.inert));
-  } finally { fixture.dispose(); }
-});
-
 
 test("touch phrase activation toggles its example and outside taps close it", () => {
   const fixture = controllerFixture({ examples: true });
@@ -155,5 +101,32 @@ test("Escape closes a focused phrase example and preserves trigger focus", () =>
     assert.ok(!fixture.pop.attrs.has("data-open"));
     assert.equal(fixture.button.getAttribute("aria-expanded"), "false");
     assert.ok(fixture.button.focused);
+  } finally { fixture.dispose(); }
+});
+
+for (const key of ["Enter", " "]) {
+  test(`span trigger responds to ${key === " " ? "Space" : key} without scrolling the page`, () => {
+    const fixture = controllerFixture({ examples: true });
+    try {
+      const press = new Event("keydown", { cancelable: true });
+      Object.defineProperty(press, "key", { value: key });
+      fixture.button.dispatchEvent(press);
+      assert.ok(press.defaultPrevented);
+      assert.equal(fixture.button.getAttribute("aria-expanded"), "true");
+    } finally { fixture.dispose(); }
+  });
+}
+
+test("mouse hover opens the example, and leaving it closes after the hover bridge", async () => {
+  const fixture = controllerFixture({ examples: true });
+  try {
+    for (const type of ["pointerenter", "pointerleave"]) {
+      const event = new Event(type);
+      Object.defineProperty(event, "pointerType", { value: "mouse" });
+      fixture.button.dispatchEvent(event);
+      if (type === "pointerenter") assert.ok(fixture.pop.attrs.has("data-open"));
+    }
+    await new Promise(resolve => setTimeout(resolve, 240));
+    assert.ok(!fixture.pop.attrs.has("data-open"));
   } finally { fixture.dispose(); }
 });
