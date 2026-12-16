@@ -51,7 +51,7 @@ export default function EngagementMenu() {
 
   return (
     <section ref={sectionRef} id="process" className={styles.section} aria-labelledby="menu-heading">
-      <div className={styles.wrap}>
+      <div className="container">
         <h2 id="menu-heading" className={styles.heading}>How we work&nbsp;together</h2>
         <div className={styles.steps} data-process-steps>
           <div className={styles.rail} data-process-rail aria-hidden="true" />
