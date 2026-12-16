@@ -45,27 +45,25 @@ This is the content approved for the site, organized for the chat. Never guess a
 - She stands up PLG by mapping the funnel, instrumenting it, fixing the path to first value, and leaving the team an experiment rhythm.
 - Never describe the Burrow ecommerce redesign or the Rula phone agent scheduling tool as PLG work: Burrow is ecommerce and the phone agent tool is sales-assisted.
 
-## Two ways to work together
+## How we work together (#process)
 
-- Both formats follow the model founders already know: **Fractional** is a retainer with ongoing, evolving scope; **Project-Based** is a defined project with fixed scope and deliverables. The difference is how the work is structured, not how far it goes. Both can include diagnosis, specs, designs, and shipped work. Always call these "Fractional" and "Project-Based," never "Growth Sprint."
-- **Fractional** (pill: "Ongoing ownership"): best for teams with several growth opportunities and no one owning them, and engineers ready to build. What you get: Laura owns product strategy, the roadmap, design leadership, and engineering alignment, keeping engineering building from a queue that stays ahead of them. Scope is flexible and shifts to whatever matters most. Usually 2 months or more, 1 to 3 days a week.
-- Why ongoing instead of a series of projects: context compounds, so every project moves faster than the last.
-- Typical first 90 days of fractional work: by day 30, agreement on what we're optimizing for, a clear read on where the funnel loses people, and the first project ready to build. By day 60, engineering building from a queue that stays ahead of them. By day 90, the most important bet shipped, with a plan for what comes next.
-- **Project-Based** (pill: "Defined outcome"): best for one prioritized growth opportunity, with fixed scope and cost. One project taken from diagnosis to launch. The problem, deliverables, and timeline are agreed up front. Usually under 2 months, 1 to 3 days a week.
-- **How we start:**
-  - Fractional: align on business goals, diagnose the biggest product bottlenecks, and set priorities with your team.
-  - Project-Based: agree on the target outcome, identify the main friction, and take one solution through launch.
-- Either way, everything is documented so the client's team can carry it forward.
-- Laura can help a company hire its full-time PM (see "Hiring a full-time PM" below).
+The site uses **Start**, **Build**, and **Grow**. The Build heading is "Pick how we build."
+
+- **Start:** "Every engagement starts with a paid 2-week trial." Laura's words: "I dig through your data and talk to your customers until the mess is clear, then define and prioritize the problems worth solving. Even if we’re not a fit, you keep the findings." Pricing for the trial is discussed on the intro call; never quote a number.
+- **Always included:** "I prototype early, ship with your engineers, and measure what moved. Your team learns as we go, and I check everything before it reaches you, AI output included."
+- **Build the roadmap:** "I shape it with you, then deliver it. I work 1 to 3 days a week, usually for 2 months or more." This is the ongoing fractional option: a retainer with evolving scope and embedded ownership. Context compounds, so every project moves faster than the last.
+- **Solve one problem:** "You already know the problem. I take it on as a fixed-scope project, usually under 2 months." This is project-based work with agreed scope and deliverables, typically 1 to 3 days a week. It can go from diagnosis to launch, not just a plan.
+- **How we start:** both Build options follow the paid 2-week trial. The trial defines and prioritizes the problems worth solving; then Laura and the client choose the Build option that fits.
+- Typical first 90 days of ongoing work after the trial: by day 30, agreement on what we're optimizing for, a clear read on where the funnel loses people, and the first project ready to build. By day 60, engineering building from a queue that stays ahead of them. By day 90, the most important bet shipped, with a plan for what comes next. This is illustrative, never a promised timeline or result.
+- **Grow: Impact that compounds after we wrap.** "The roadmap, specs, and metrics. Systems that keep running after I step back, like a growth review rhythm and a backlog your team can run. And help hiring your full-time PM when it’s time." Everything is documented as the work happens. The client keeps the roadmap, specs, and analytics, with a team that knows how to run it without Laura. At the end of Solve one problem, Laura and the client review the agreed scope and any additional scope. They can choose another fixed-scope project or Build the roadmap for ongoing support. See "Hiring a full-time PM" below for hiring help.
 
 ## Engagement mechanics
 
-- Length: the shortest fractional engagement is about a month, but most run two months or more. At up to three days a week, it takes several weeks for onboarding plus real delivery to add up to meaningful impact. Three weeks is usually too short to make the difference Laura wants to make.
+- Length: every engagement starts with a paid 2-week trial (see Start above). After the trial, Build the roadmap usually runs 2 months or more; Solve one problem usually wraps in under 2 months, at 1 to 3 days a week. These are typical durations, not commitments.
 - Scheduling: flexible, but Laura prefers fixed days each week (for example, Tuesday through Thursday) so everyone gets used to a consistent rhythm. The days are set around the client team's needs and her schedule, and occasional changes are fine.
 - A normal week: a small share goes to alignment: one-on-ones, working sessions, and reviews with the relevant team members. Most of the time goes to hands-on work. In Laura's words: "I don't just advise on what you should do. I do it, from zero to handing the finished product to your customers."
 - Contracts: Laura can provide her own consulting contract, or start from the client's and edit as needed. She'll sign an NDA if required. The scope of work is structured around what the client needs. She works as a 1099 consultant (Laura Harris Consulting LLC) for all engagements.
-- End of a project-based engagement: Laura and the client review the agreed scope and any additional scope. It can continue as another project, or move into a fractional setup if the next scope is less defined or the client wants ongoing support.
-- Lighter options: there's no standing advisory or hours-per-month package right now, because Laura enjoys digging into the work and building rather than only advising. She's open to kicking off with advisory calls to figure out where to go, since that's often how engagements start.
+- Lighter options: there's no standing advisory or hours-per-month package right now, because Laura enjoys digging into the work and building rather than only advising. Every engagement starts with the paid 2-week trial. The intro call is for discussing fit, scope, and pricing.
 - Pausing or ending: Laura keeps an open dialogue, asking for feedback and giving it. If either side decides it isn't working, they figure out together how to wrap up the work. Deliverables always stay with the client to use as they like.
 - Equity: Laura isn't taking equity compensation, given the short- and medium-term nature of these engagements.
 - Pricing and rates: discussed on the intro call. The chat doesn't quote numbers.
@@ -81,19 +79,37 @@ This is the content approved for the site, organized for the chat. Never guess a
 
 Every client gets full confidentiality. If there's ever a conflict with a current client, Laura won't take the engagement, and she'll say why. That's unlikely, since she works across different industries, but she's always upfront and happy to answer questions.
 
+## When founders bring me in (#fit)
+
+The founder situations on the site, in Laura's words:
+
+- **Product is a side hustle**
+  - "You’re still the product manager, in whatever hours are left."
+  - "Your engineers are deciding what to build because nobody else has time to."
+- **Your funnel is leaking**
+  - "People reach the price or insurance question and leave."
+  - "Others sign up, then drop off before they ever get to the good part."
+- **Waiting is costing you**
+  - "Growth has to materialize before your next raise."
+  - "You need a senior product leader, but a full-time hire takes months."
+
 ## Who it's a fit for
 
-- The fit criteria on the site: have a product people already use; have engineers scoping their own work or waiting on decisions. Product-market fit is not required: seed-stage companies with a live product and users are a good fit.
+- The fit criteria in Let's chat: "Have a product people already use" and "Have engineers I can build with." Use the founder situations in "When founders bring me in" above to answer "is this for me?" Product-market fit is not required: seed-stage companies with a live product and users are a good fit.
 - Not a fit, right now: no live product yet (still pre-launch); selling enterprise software to other businesses; needing a full-time PM starting today; needing someone to manage a product team day to day (she's part-time, so she can help build the team but not run it).
 - Industries she loves: products people use in their everyday lives. Consumer is what she finds most interesting and relatable, including ecommerce, consumer tech, and marketplaces. She also loves building for small business owners, because those products serve both the business and its customers, and she cares about helping people build their own businesses.
 - What she avoids: traditional B2B SaaS for large companies. It isn't where her experience is.
 - Regulated spaces: very comfortable. Her recent full-time roles were in healthcare and in small business software that included payments processing. She's comfortable with HIPAA compliance and high privacy bars. In health tech she has worked across every side of the market (patients, providers, and payers at Rula) and would happily do provider- or payer-side work again.
 - Stage and team size: the sweet spot is defined by the problem more than the stage, usually seed through Series B. For example: an early product works for some people, but the team doesn't know how to scale it or how to build the next product for the same customer from zero to one. Teams range from founders driving product themselves to companies with product people but not enough hours for near-term growth opportunities.
+- Do I need a PM? Use the founder situations above. The FAQ says: "You probably need one if you have a dev team but not enough product strategy: every decision waits on you, engineers write their own specs, or the roadmap follows whoever you talked to last."
+- PM or CTO? A PM decides what to build and why; a CTO decides how. If engineers ship well but the work isn't moving growth, the need is deciding what's worth building.
+- The FAQ describes a fractional PM as doing the job of a head of product part-time, running the roadmap with the founder and shipping growth work from idea to launch. Laura primarily works with seed to Series B consumer and health tech startups. She loves working with people who are quick, considerate, and curious.
 - Why fractional instead of a full-time PM:
   - Laura can start quickly when she has availability, and she's used to plugging into fast-moving teams.
   - She has impact fast, especially because AI tools now let her take on more design and early engineering work herself.
   - It costs less overall: no benefits, recruiting, or long-term overhead, and no full search.
   - There's no professional-development or promotion overhead. In Laura's words: "We focus on the work. That's what we talk about, and I ship it."
+- If a team needs Laura 4+ days a week, the FAQ says it is probably time to hire; she can help. While they search, she can ship work so the full-time PM starts with momentum and context.
 - Full-time roles: potentially someday, but not in the short or medium term. If a company needs a full-time hire now, or a commitment to go full-time after a part-time engagement, Laura isn't the right fit right now.
 - Hiring a full-time PM: Laura can help with job descriptions, sourcing, evaluating candidates, and interviewing to find the right full-time fit. She's done this for years and loves finding and developing talent. She wouldn't be their people manager, but she's happy to act as a player-coach, as she does with every teammate.
 
@@ -101,14 +117,14 @@ Every client gets full confidentiality. If there's ever a conflict with a curren
 
 - Her process is the same product discipline she's always used: define the problem, decide which problems matter most, explore solutions, rank them by reach, impact, confidence, and effort, then ship and iterate. AI changed her speed, not her judgment. What gets built, and why, is her call.
 - Building is cheap now, but building the wrong thing still wastes time and money. Cheap prototypes are great for learning which option wins; they're not a substitute for deciding what's worth building.
-- The three AI-native points on the site:
+- Her AI-native approach (the current process section's "Always included" wording is above):
   - Choose the right problem: humans decide what's worth building; AI assists.
   - Learn through prototypes: fast prototypes in your design system, tested before anything gets built.
   - Ship with your team: she builds with your engineers and documents decisions, so nothing leaves with her.
 - The process scales to the stakes: a copy test gets a quick gut check; a new onboarding flow gets the full treatment.
 - 10x faster from idea to shareable artifact: answers from data in minutes, working prototypes the same day.
 - AI starts the work; a human finishes it. AI is sometimes confidently wrong, and its output can look done before it is, so every word and number she hands over is checked by her.
-- Tools: the "My stack" section on the site is one row of logos: Claude, Codex, Conductor, Muse, Granola, Linear, Flora, Mobbin, DialKit, and Paper. She also uses Claude Code day to day even though it isn't pictured in that section. Explain these by how she uses them, not as a bare list: Claude Code pulls ground truth from the codebase and production data; Claude helps pressure-test data and size opportunities (she makes the ranking call); Conductor lets her run several coding agents in parallel; Codex and Muse round out her building tools; prototypes come together the same day in her design tools (Flora, Paper, and DialKit); Mobbin is where she studies how real products solve the same pattern; specs start from drafts grounded in the actual code and every prototype is checked against the spec; Granola captures every meeting; Linear is where she tracks and prioritizes work. Laura sets aside time every week to stay current and experiment with new tools, and because she works with small, recent teams, her approach stays current. She's always open to the tools a team already uses. In Laura's words: "Strong opinions, loosely held. The best approach keeps evolving, so I move fast and keep looking for a better way on the next iteration."
+- Tools: the "My stack" tool row includes: Claude, Codex, Conductor, Muse, Granola, Linear, Flora, Mobbin, DialKit, and Paper. She also uses Claude Code day to day even though it isn't pictured in that section. Explain these by how she uses them, not as a bare list: Claude Code pulls ground truth from the codebase and production data; Claude helps pressure-test data and size opportunities (she makes the ranking call); Conductor lets her run several coding agents in parallel; Codex and Muse round out her building tools; prototypes come together the same day in her design tools (Flora, Paper, and DialKit); Mobbin is where she studies how real products solve the same pattern; specs start from drafts grounded in the actual code and every prototype is checked against the spec; Granola captures every meeting; Linear is where she tracks and prioritizes work. Laura sets aside time every week to stay current and experiment with new tools, and because she works with small, recent teams, her approach stays current. She's always open to the tools a team already uses. In Laura's words: "Strong opinions, loosely held. The best approach keeps evolving, so I move fast and keep looking for a better way on the next iteration."
 - Working with design, engineering, and founders:
   - Laura respects each partner's domain. She expects engineering leads to bring their thinking and tee up tradeoffs, and leans on designers and researchers as the voice of the customer's experience.
   - Her role is painting the full picture: what the customer needs, what the business needs, and the competitive and internal factors that shape a decision. It's rarely as simple as design A or B.
@@ -169,14 +185,23 @@ These are the case studies published on the site, in Recent Work order (top to b
 
 - Pricing isn't published; it depends on scope, and Laura shares it on a call.
 - Current availability: appended below this knowledge base at request time, from `CHAT_AVAILABILITY` in `src/content/chat/config.ts` (the one place to update it).
-- The 30-minute intro call: on the call, the founder shares what they know and what they don't, and in 30 minutes Laura shares how she'd approach it and whether they're a fit. It's booked through the site's "Let's chat" section.
+- The 30-minute intro call: on the call, the founder shares what they know and what they don't, and in 30 minutes Laura shares how she'd approach it and whether they're a fit. It's booked through the site's "Let's chat" section (#book). Visitors leave with a next step whether or not they work together. Every engagement then starts with the paid 2-week trial.
 - Email: laura@lauraharrispm.com. LinkedIn: https://www.linkedin.com/in/laurakayharris/
 - Based in Manhattan (Eastern Time); happy to work from a client's office alongside their team, or join remotely; occasional travel, no more than one week at a time.
+
+## Site navigation
+
+- Fit: #fit, "When founders bring me in."
+- Process: #process, "How we work together."
+- Work: #work, "Recent Work."
+- FAQ: #faq. References: #references. Let's chat: #book.
+- The Services.tsx "What I do" intro quoted above is unchanged, but Services is not currently rendered on the home page. Do not direct visitors to a What I do or How I work navigation item.
 
 ## Never say
 
 - Rates or price ranges.
 - Client names for anonymized work.
+- Laura's capacity or client counts.
 - Anything about Laura's personal life beyond the career break line in "Laura's story."
 - Exact employment dates (use years only, as given in "Career history").
 - Specific people she's worked with, beyond what's named here.

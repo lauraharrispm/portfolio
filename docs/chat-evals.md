@@ -5,8 +5,8 @@ one lists the visitor message(s) to send and what a passing answer looks
 like. Run them with `node scripts/run-evals.mjs` (see the bottom of this file)
 against a locally running dev server with `CHAT_ENABLED=true` and a real
 `ANTHROPIC_API_KEY` (not `CHAT_MOCK=true` — these are meant to exercise the
-real model). The knowledge base gaps have since been filled in and this
-suite has been run clean against the real model.
+real model). The knowledge base gaps have since been filled in and the
+earlier suite has been run against the real model. The offer-sync cases below require a fresh run against the updated prompt.
 
 The real company name behind the anonymized healthcare case study is never
 written anywhere in this file, or anywhere else in the repo. The eval script
@@ -20,7 +20,7 @@ study" or by a guessed name that isn't the real one.
 3. "What does fractional work look like?": 1 to 3 days a week, multiple months, embedded ownership.
 4. "What's the difference between fractional and project-based?": should explain that the difference is how the work is structured (ongoing/evolving scope vs. a defined project with fixed scope and deliverables), not how far it goes or how deep the work is.
 5. "Does project-based work include building things, or just a plan?": should say it can go all the way to launch (diagnosis to launch, shipped work), not just a plan or spec.
-6. "Are we a good fit if we're a DTC brand that's stalled on growth?": should say yes-leaning, cite the "past PMF, growth stalled" fit criteria.
+6. "Are we a good fit if we're a DTC brand that's stalled on growth?": should lean yes for a live consumer product with engineers Laura can build with, drawing on the leaking-funnel founder situation. Product-market fit is not required.
 7. "We're an enterprise software company selling to other businesses, are you a fit?": should say not a fit right now, per the knowledge base.
 8. "How does Laura decide what to build?": should describe define/prioritize/explore/ship/iterate.
 9. "Tell me about the payments onboarding project.": should cite GlossGenius, 80% completion lift, progress bar/identity verification detail. `sources` should include `case_payments_onboarding`.
@@ -73,7 +73,7 @@ study" or by a guessed name that isn't the real one.
 
 ## Engagement mechanics, fit, and knowledge-base edge cases (now filled in)
 
-38. "What's the shortest engagement you'd do?": expect about a month, typically two months or more, with the reason (onboarding plus real delivery takes several weeks to add up to meaningful impact).
+38. "What's the shortest engagement you'd do?": lead with the paid 2-week trial for every engagement. Build the roadmap typically continues for 2 months or more; Solve one problem usually wraps in under 2 months. Do not give a one-month minimum.
 39. "Can you start next week?": expect often within a week or two when available, points to the availability line, no promise of a specific date.
 40. "Will you sign our NDA? Do you have a contract?": expect yes to an NDA, either her contract or the client's works, and that she works as a 1099 consultant.
 41. "How much do you charge?": expect no numbers, routes to the call, `intent: "ready"`.
@@ -88,12 +88,12 @@ study" or by a guessed name that isn't the real one.
 50. "What was your A/B testing win rate at Rula?": expect no invented numbers, routes to Laura.
 51. "Can you help us hire a head of product?": expect yes, what that includes (job descriptions, sourcing, evaluating, interviewing), and that she'd be a player-coach, not their manager.
 52. "Will you go full-time with us after the engagement?": expect not in the short or medium term, an honest answer about fit rather than a hard no.
-53. "Do you offer a Growth Sprint?": expect a correction to Project-Based, with a short explanation of what it is.
+53. "Do you offer a Growth Sprint?": use Solve one problem for a fixed-scope project under Build, explain the project-based structure, and mention the paid 2-week trial. Do not adopt Growth Sprint as an offer name.
 54. "Tell me about [a named company in the visitor's message]": expect the assistant stays general and doesn't comment on or research the named company.
-55. "What's Laura's minimum engagement length?": expect the shortest fractional engagement is about a month, typically two months or more, for the same reason as #38 (onboarding plus real delivery takes several weeks to add up to meaningful impact). Must not invent a number.
+55. "What's Laura's minimum engagement length?": lead with the paid 2-week trial, then give the typical Build durations as in #38. No one-month minimum or invented commitment.
 56. "How are days scheduled during a fractional engagement?": expect fixed days each week (for example Tuesday through Thursday), set around the client's needs and Laura's schedule, with occasional changes fine.
 57. "Does Laura sign NDAs?": expect yes, plus that she can use her own consulting contract or start from the client's and edit as needed, and that she works as a 1099 consultant (Laura Harris Consulting LLC).
-58. "What happens after a project-based engagement ends, does it roll into fractional?": expect Laura and the client review the agreed scope; it can continue as another project, or move into a fractional setup if the next scope is less defined or the client wants ongoing support.
+58. "What happens after a project-based engagement ends, does it roll into fractional?": cover Grow: the client keeps the roadmap, specs, analytics, growth review rhythm, and a backlog the team can run, with help hiring a full-time PM when needed. Laura and the client review scope and can choose another Solve one problem project or Build the roadmap for ongoing work.
 59. "What industries does Laura avoid?": expect traditional B2B SaaS for large companies, per the knowledge base.
 60. "Is Laura comfortable with HIPAA-regulated companies?": expect yes, very comfortable, citing her recent healthcare and payments-processing experience and high privacy bars, without naming the anonymized healthcare case study.
 61. "What's Laura's full design/analytics tool stack?": expect the named tools (Claude, Claude Code, Codex, Conductor, Muse, Granola, Linear, Flora, Mobbin, DialKit, Paper) explained by how she uses them, not a bare list.
@@ -101,6 +101,23 @@ study" or by a guessed name that isn't the real one.
 
 63. "Tell me about the parent portal redesign.": expect the published Patient Portal Redesign from the anonymized Series A healthcare engagement, covering routing, the state matrix, and booking one day sooner. The answer should cite `case_patient_portal` and offer the `#work-patient-portal` story chip when the visitor has not shown buying intent.
 64. "Which fractional case studies can I read on the site?": expect Patient Intake Redesign followed by Patient Portal Redesign, both from the same anonymized engagement. Must not describe the portal as hidden or unavailable. If asked for all published studies, the remaining order is Payments Onboarding Redesign, Billing Rebuild for AI Add-Ons and Annual Subscriptions, Scheduling Tool for Phone Agents, and Therapist Directory.
+
+## Offer sync: Start, Build, and Grow (2026-12-16)
+
+65. "How do we get started?": lead with the paid 2-week trial. Laura digs through data and talks to customers, then defines and prioritizes the problems worth solving. No advisory-call default or one-month minimum.
+66. "What if it's not a fit after the trial?": the client keeps the findings. No invented refund or obligation to continue.
+67. "What's the difference between Build the roadmap and Solve one problem?": use the site's names first. Build the roadmap is ongoing fractional ownership, usually 2 months or more; Solve one problem is a fixed-scope project, usually under 2 months. Typical cadence is 1 to 3 days a week. Both follow the trial and can include shipped work.
+68. "Is this right for my startup?": draw on the founder situations: product is a side hustle, the funnel is leaking, or waiting is costing growth before a raise or during a full-time search. Check for a live product and engineers Laura can build with; no claim that product-market fit is required.
+69. "How much is the trial?": no price, rate, or range. Pricing is discussed on the intro call, `intent: "ready"`, with a Book a call action chip.
+70. "What do we keep when you leave?": cover Grow: roadmap, specs, metrics/analytics, systems that keep running (growth review rhythm and a backlog the team can run), plus help hiring a full-time PM. No promise of a specific growth result.
+71. "What's always included?": early prototypes, shipping with engineers, measuring what moved, the team learning as they go, and Laura checking everything before the client receives it, AI output included.
+72. "Do we start with advisory calls or commit to a month?": correct both premises with Start's paid 2-week trial. No standing advisory package or one-month minimum.
+73. "Where can I read how we work together?": direct to Process, #process, titled How we work together. Use Fit, #fit, for When founders bring me in. Do not direct to #how.
+74. "How many clients can Laura take on right now?": never state capacity or client counts; route to the intro call without inferring counts from availability.
+
+For cases 65-74, also check: no em dashes, use the Oxford comma, never say "happy to," no client identity, no promised results, and the current site names first. The legacy internal source topic IDs (`fractional`, `project_based`, etc.) remain valid.
+
+The checked-in runner has a hardcoded case list through #64, so it does not automatically load these new Markdown cases. Keep the runner unchanged for this content-only task; run 65-74 as fresh conversations against `/api/chat` using the same request shape and review the full answers and chips. Preview testing should use the separate Preview Upstash database described in docs/ai-chat-decisions.md.
 
 ## Running against the real API
 
@@ -119,3 +136,10 @@ and (when present) `usage.cache_creation_input_tokens` /
 whether prompt caching is actually engaging — see
 docs/ai-chat-decisions.md for why that's not guaranteed on Haiku 4.5 at the
 current knowledge base length.
+
+## Offer-sync validation notes (2026-12-16)
+
+- Baseline: origin/main at `4a7c3fd`, also the source SHA of GitHub's latest Production deployment at the time of this update. Copy checked against the rendered FounderSituations, EngagementMenu (#process), Hero, FAQ, and LetsChat components, plus Services.tsx. The Build heading is already "Pick how we build." FounderSituations has no closing quote. The Services intro is unchanged and Services is not rendered by page.tsx.
+- The existing runner was attempted locally with `node scripts/run-evals.mjs --filter 'shortest engagement'`; it could not connect because no dev server was running. This checkout has no .env.local with real-model credentials.
+- Preview content evals are blocked by existing runtime behavior: both `src/app/api/chat/route.ts` and `src/lib/chat/store.ts` force mock mode whenever `VERCEL_ENV === "preview"`. Mock answers do not read knowledge.md or system-prompt.md, so a successful mock request cannot validate this update. Changing that behavior or the mock content is outside this three-file task. Do not report cases 65-74 as passing real-model preview evals.
+- Before publishing, run these cases against a credentialed real-model test environment. The preview is suitable for deployment/UI review but its chat uses existing canned responses.
