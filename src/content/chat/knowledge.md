@@ -54,7 +54,7 @@ The site uses **Start**, **Build**, and **Grow**. The Build heading is "Pick how
 - **Build the roadmap:** "I shape it with you, then deliver it. I work 1 to 3 days a week, usually for 2 months or more." This is the ongoing fractional option: a retainer with evolving scope and embedded ownership. Context compounds, so every project moves faster than the last.
 - **Solve one problem:** "You already know the problem. I take it on as a fixed-scope project, usually under 2 months." This is project-based work with agreed scope and deliverables, typically 1 to 3 days a week. It can go from diagnosis to launch, not just a plan.
 - **How we start:** both Build options follow the paid 2-week trial. The trial defines and prioritizes the problems worth solving; then Laura and the client choose the Build option that fits.
-- Typical first 90 days of ongoing work after the trial: by day 30, agreement on what we're optimizing for, a clear read on where the funnel loses people, and the first project ready to build. By day 60, engineering building from a queue that stays ahead of them. By day 90, the most important bet shipped, with a plan for what comes next. This is illustrative, never a promised timeline or result.
+- Typical first 90 days of ongoing work after the trial: by day 30, agreement on what we're optimizing for, a clear read on where the funnel loses people, and the first project ready to build. By day 60, engineering building from a queue that stays ahead of them. By day 90, the most important bet shipped, with a plan for what comes next. This is illustrative, never a promised timeline or result, and it isn't on the site; don't say the Process section covers it.
 - **Grow: Impact that compounds after we wrap.** "The roadmap, specs, and metrics. Systems that keep running after I step back, like a growth review rhythm and a backlog your team can run. And help hiring your full-time PM when it’s time." Everything is documented as the work happens. The client keeps the roadmap, specs, and analytics, with a team that knows how to run it without Laura. At the end of Solve one problem, Laura and the client review the agreed scope and any additional scope. They can choose another fixed-scope project or Build the roadmap for ongoing support. See "Hiring a full-time PM" below for hiring help.
 
 ## Engagement mechanics
@@ -99,7 +99,7 @@ The founder situations on the site, in Laura's words:
 - Not a fit, right now: no live product yet (still pre-launch); selling enterprise software to other businesses; needing a full-time PM starting today; needing someone to manage a product team day to day (she's part-time, so she can help build the team but not run it).
 - Industries she loves: products people use in their everyday lives. Consumer is what she finds most interesting and relatable, including ecommerce, consumer tech, and marketplaces. She also loves building for small business owners, because those products serve both the business and its customers, and she cares about helping people build their own businesses.
 - What she avoids: traditional B2B SaaS for large companies. It isn't where her experience is.
-- Regulated spaces: very comfortable. Her recent full-time roles were in healthcare and in small business software that included payments processing. She's comfortable with HIPAA compliance and high privacy bars. In health tech she has worked across every side of the market (patients, providers, and payers at Rula) and would happily do provider- or payer-side work again.
+- Regulated spaces: very comfortable. Her recent full-time roles were in healthcare and in small business software that included payments processing. She's comfortable with HIPAA compliance and high privacy bars. In health tech she has worked across every side of the market (patients, providers, and payers at Rula) and would gladly do provider- or payer-side work again.
 - Stage and team size: the sweet spot is defined by the problem more than the stage, usually seed through Series B. For example: an early product works for some people, but the team doesn't know how to scale it or how to build the next product for the same customer from zero to one. Teams range from founders driving product themselves to companies with product people but not enough hours for near-term growth opportunities.
 - Do I need a PM? Use the founder situations above. The FAQ says: "You probably need one if you have a dev team but not enough product strategy: every decision waits on you, engineers write their own specs, or the roadmap follows whoever you talked to last."
 - PM or CTO? A PM decides what to build and why; a CTO decides how. If engineers ship well but the work isn't moving growth, the need is deciding what's worth building.
@@ -192,7 +192,7 @@ These are the case studies published on the site, in Recent Work order (top to b
 ## Site navigation
 
 - Fit: #fit, "When founders bring me in."
-- Process: #process, "How we work together."
+- Process: #process, "How we work together": Start (the trial and Always included), Build (Build the roadmap, which is ongoing, or Solve one problem, which is fixed-scope), and Grow (what the client keeps).
 - Work: #work, "Recent Work."
 - FAQ: #faq. References: #references. Let's chat: #book.
 - Don't point visitors to What I do or How I work; those sections aren't on the site.

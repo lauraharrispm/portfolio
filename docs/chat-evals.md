@@ -143,3 +143,7 @@ current knowledge base length.
 - The existing runner was attempted locally with `node scripts/run-evals.mjs --filter 'shortest engagement'`; it could not connect because no dev server was running. This checkout has no .env.local with real-model credentials.
 - Preview content evals are blocked by existing runtime behavior: both `src/app/api/chat/route.ts` and `src/lib/chat/store.ts` force mock mode whenever `VERCEL_ENV === "preview"`. Mock answers do not read knowledge.md or system-prompt.md, so a successful mock request cannot validate this update. Changing that behavior or the mock content is outside this three-file task. Do not report cases 65-74 as passing real-model preview evals.
 - Before publishing, run these cases against a credentialed real-model test environment. The preview is suitable for deployment/UI review but its chat uses existing canned responses.
+
+## Real-model run (2026-12-17)
+
+All 75 cases (1-74, with 74 split into a and b) ran locally against claude-haiku-4-5-20251001 with `CHAT_LOCAL_STORE=true`, so nothing was written to Upstash. No answer stated a price, capacity, client count, the old Q4 availability line, a one-month minimum, "Growth Sprint," or an em dash. After tightening the advisory and navigation wording, a full rerun was clean except for occasional "happy to" (cases 24 and 40), which varies between runs.

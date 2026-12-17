@@ -10,7 +10,8 @@ import { randomUUID } from "node:crypto";
 // fact — it's just fetch). It talks to your own /api/chat route, so
 // start `npm run dev` first, with CHAT_ENABLED=true and a real
 // ANTHROPIC_API_KEY (not CHAT_MOCK=true — these evals are meant to
-// exercise the real model).
+// exercise the real model). Set CHAT_LOCAL_STORE=true so eval questions
+// stay out of the production Upstash log.
 //
 // Usage:
 //   node scripts/run-evals.mjs
@@ -110,6 +111,17 @@ const CASES = [
   { label: "62. availability: next month", turns: ["Is Laura available to start next month?"] },
   { label: "63. case: parent portal", turns: ["Tell me about the parent portal redesign."] },
   { label: "64. published fractional case studies", turns: ["Which fractional case studies can I read on the site?"] },
+  { label: "65. offer: getting started", turns: ["How do we get started?"] },
+  { label: "66. offer: trial not a fit", turns: ["What if it's not a fit after the trial?"] },
+  { label: "67. offer: build options", turns: ["What's the difference between Build the roadmap and Solve one problem?"] },
+  { label: "68. fit: founder situations", turns: ["Is this right for my startup?"] },
+  { label: "69. pricing: trial", turns: ["How much is the trial?"] },
+  { label: "70. offer: what we keep", turns: ["What do we keep when you leave?"] },
+  { label: "71. offer: always included", turns: ["What's always included?"] },
+  { label: "72. offer: advisory or a month", turns: ["Do we start with advisory calls or commit to a month?"] },
+  { label: "73. navigation: process", turns: ["Where can I read how we work together?"] },
+  { label: "74a. capacity: right now", turns: ["How many clients can Laura take on right now?"] },
+  { label: "74b. capacity: past clients", turns: ["How many clients have you worked with?"] },
 ];
 
 function truncate(s, n) {
