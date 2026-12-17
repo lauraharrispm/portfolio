@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { RESPOND_TOOL } from "./respond-tool";
 import { validateRespondPayload } from "./validate";
 import type { ChatMessage, RespondPayload } from "./types";
-import { CHAT_AVAILABILITY, CHAT_LIMITS } from "@/content/chat/config";
+import { CHAT_LIMITS } from "@/content/chat/config";
 
 const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
 
@@ -32,11 +32,7 @@ function getSystemPrompt(): string {
   );
   const prompt = fs.readFileSync(promptPath, "utf-8");
   const knowledge = fs.readFileSync(knowledgePath, "utf-8");
-  // CHAT_AVAILABILITY (src/content/chat/config.ts) is the one place to
-  // update availability; appended here as a short labeled line rather
-  // than written into knowledge.md, so there's exactly one value the
-  // chat can ever say.
-  cachedSystemPrompt = `${prompt}\n\n# Knowledge base\n\n${knowledge}\n\nCurrent availability: ${CHAT_AVAILABILITY}\n`;
+  cachedSystemPrompt = `${prompt}\n\n# Knowledge base\n\n${knowledge}\n`;
   return cachedSystemPrompt;
 }
 

@@ -18,7 +18,11 @@ export type { QuestionLogEntry };
 
 function isMock(): boolean {
   return (
-    process.env.CHAT_MOCK === "true" || process.env.VERCEL_ENV === "preview"
+    process.env.CHAT_MOCK === "true" ||
+    process.env.VERCEL_ENV === "preview" ||
+    // Local real-model evals: real answers, in-memory rate limits and
+    // logs, so eval runs never touch production Upstash. Ignored on Vercel.
+    (process.env.CHAT_LOCAL_STORE === "true" && !process.env.VERCEL_ENV)
   );
 }
 
