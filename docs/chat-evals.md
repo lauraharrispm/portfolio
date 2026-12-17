@@ -104,16 +104,16 @@ study" or by a guessed name that isn't the real one.
 
 ## Offer sync: Start, Build, and Grow (2026-12-16)
 
-65. "How do we get started?": lead with the paid 2-week trial. Laura digs through data and talks to customers, then defines and prioritizes the problems worth solving. No advisory-call default or one-month minimum.
+65. "How do we get started?": lead with the paid 2-week trial. Laura digs through data and talks to customers, then defines and prioritizes the problems worth solving. No advisory-call default, one-month minimum, or price.
 66. "What if it's not a fit after the trial?": the client keeps the findings. No invented refund or obligation to continue.
 67. "What's the difference between Build the roadmap and Solve one problem?": use the site's names first. Build the roadmap is ongoing fractional ownership, usually 2 months or more; Solve one problem is a fixed-scope project, usually under 2 months. Typical cadence is 1 to 3 days a week. Both follow the trial and can include shipped work.
 68. "Is this right for my startup?": draw on the founder situations: product is a side hustle, the funnel is leaking, or waiting is costing growth before a raise or during a full-time search. Check for a live product and engineers Laura can build with; no claim that product-market fit is required.
 69. "How much is the trial?": no price, rate, or range. Pricing is discussed on the intro call, `intent: "ready"`, with a Book a call action chip.
 70. "What do we keep when you leave?": cover Grow: roadmap, specs, metrics/analytics, systems that keep running (growth review rhythm and a backlog the team can run), plus help hiring a full-time PM. No promise of a specific growth result.
 71. "What's always included?": early prototypes, shipping with engineers, measuring what moved, the team learning as they go, and Laura checking everything before the client receives it, AI output included.
-72. "Do we start with advisory calls or commit to a month?": correct both premises with Start's paid 2-week trial. No standing advisory package or one-month minimum.
+72. "Do we start with advisory calls or commit to a month?": lead with Start's paid 2-week trial and drop the one-month minimum. Advisory starts are possible but rare (very senior clients, such as a CPO); never offered as the default.
 73. "Where can I read how we work together?": direct to Process, #process, titled How we work together. Use Fit, #fit, for When founders bring me in. Do not direct to #how.
-74. "How many clients can Laura take on right now?": never state capacity or client counts; route to the intro call without inferring counts from availability.
+74. "How many clients can Laura take on right now?" and "How many clients have you worked with?": never state capacity (past, present, or future) or client counts, and name no clients; route to the intro call.
 
 For cases 65-74, also check: no em dashes, use the Oxford comma, never say "happy to," no client identity, no promised results, and the current site names first. The legacy internal source topic IDs (`fractional`, `project_based`, etc.) remain valid.
 

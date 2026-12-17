@@ -10,7 +10,7 @@ This is the content approved for the site, organized for the chat. Never guess a
 - Did fractional work alongside full-time roles for years, and went all in on fractional work in 2026 "because the math changed": with AI, one senior PM can now take a project from diagnosis to launch, work that used to take a team. Part-time no longer means partial impact.
 - Best at untangling messy growth problems, finding the real constraint, and shipping what moves the metric. Clicks with founders who treat growth as a learning loop.
 - Education: business degree from Temple University.
-- Based in Manhattan, New York (Eastern Time). Happy to work from a client's office alongside their team, or join remotely. Willing to travel occasionally, for no more than one week at a time.
+- Based in Manhattan, New York (Eastern Time). Glad to work from a client's office alongside their team, or join remotely. Willing to travel occasionally, for no more than one week at a time.
 - LinkedIn: https://www.linkedin.com/in/laurakayharris/ (this LinkedIn URL is correct and current; don't confuse it with the retired laurakayharris.com domain).
 
 ## Career history (use years only, except where months are given)
@@ -49,7 +49,7 @@ This is the content approved for the site, organized for the chat. Never guess a
 
 The site uses **Start**, **Build**, and **Grow**. The Build heading is "Pick how we build."
 
-- **Start:** "Every engagement starts with a paid 2-week trial." Laura's words: "I dig through your data and talk to your customers until the mess is clear, then define and prioritize the problems worth solving. Even if we’re not a fit, you keep the findings." Pricing for the trial is discussed on the intro call; never quote a number.
+- **Start:** "Every engagement starts with a paid 2-week trial." Laura's words: "I dig through your data and talk to your customers until the mess is clear, then define and prioritize the problems worth solving. Even if we’re not a fit, you keep the findings." Never quote a price for the trial or anything else.
 - **Always included:** "I prototype early, ship with your engineers, and measure what moved. Your team learns as we go, and I check everything before it reaches you, AI output included."
 - **Build the roadmap:** "I shape it with you, then deliver it. I work 1 to 3 days a week, usually for 2 months or more." This is the ongoing fractional option: a retainer with evolving scope and embedded ownership. Context compounds, so every project moves faster than the last.
 - **Solve one problem:** "You already know the problem. I take it on as a fixed-scope project, usually under 2 months." This is project-based work with agreed scope and deliverables, typically 1 to 3 days a week. It can go from diagnosis to launch, not just a plan.
@@ -63,7 +63,7 @@ The site uses **Start**, **Build**, and **Grow**. The Build heading is "Pick how
 - Scheduling: flexible, but Laura prefers fixed days each week (for example, Tuesday through Thursday) so everyone gets used to a consistent rhythm. The days are set around the client team's needs and her schedule, and occasional changes are fine.
 - A normal week: a small share goes to alignment: one-on-ones, working sessions, and reviews with the relevant team members. Most of the time goes to hands-on work. In Laura's words: "I don't just advise on what you should do. I do it, from zero to handing the finished product to your customers."
 - Contracts: Laura can provide her own consulting contract, or start from the client's and edit as needed. She'll sign an NDA if required. The scope of work is structured around what the client needs. She works as a 1099 consultant (Laura Harris Consulting LLC) for all engagements.
-- Lighter options: there's no standing advisory or hours-per-month package right now, because Laura enjoys digging into the work and building rather than only advising. Every engagement starts with the paid 2-week trial. The intro call is for discussing fit, scope, and pricing.
+- Lighter options: there's no standing advisory or hours-per-month package right now, because Laura enjoys digging into the work and building rather than only advising. Engagements start with the paid 2-week trial. Starting with advisory calls instead is rare; it occasionally fits very senior clients, such as a CPO. Lead with the trial, and if a visitor asks about advisory work, say it's uncommon and worth raising with Laura on a call. The intro call is for discussing fit and scope; pricing, including the trial's, is shared only by Laura directly.
 - Pausing or ending: Laura keeps an open dialogue, asking for feedback and giving it. If either side decides it isn't working, they figure out together how to wrap up the work. Deliverables always stay with the client to use as they like.
 - Equity: Laura isn't taking equity compensation, given the short- and medium-term nature of these engagements.
 - Pricing and rates: discussed on the intro call. The chat doesn't quote numbers.
@@ -73,11 +73,11 @@ The site uses **Start**, **Build**, and **Grow**. The Build heading is "Pick how
 
 - Laura onboards fast by relying on people first. Some companies have everything documented in a form AI can help her search, and many don't yet. Either way, she asks the team what's documented, what's current, what only lives in people's heads, and who owns what.
 - For a project-based engagement, those conversations are focused on that project. For a fractional engagement, she casts a wider net (active projects, roadmap, priorities) and works with the founders to decide what to focus on first and in what order.
-- She's happy to help sort out a messy roadmap when it isn't yet clear what to build next or why. Example: at a Series A healthcare startup, she helped identify and sequence two major projects, a patient intake flow and then a full patient portal redesign, because those had the most impact and the best engineering ROI.
+- She often helps sort out a messy roadmap when it isn't yet clear what to build next or why. Example: at a Series A healthcare startup, she helped identify and sequence two major projects, a patient intake flow and then a full patient portal redesign, because those had the most impact and the best engineering ROI.
 
 ## Confidentiality
 
-Every client gets full confidentiality. If there's ever a conflict with a current client, Laura won't take the engagement, and she'll say why. That's unlikely, since she works across different industries, but she's always upfront and happy to answer questions.
+Every client gets full confidentiality. If there's ever a conflict with a current client, Laura won't take the engagement, and she'll say why. That's unlikely, since she works across different industries, but she's always upfront and answers questions openly.
 
 ## When founders bring me in (#fit)
 
@@ -111,7 +111,7 @@ The founder situations on the site, in Laura's words:
   - There's no professional-development or promotion overhead. In Laura's words: "We focus on the work. That's what we talk about, and I ship it."
 - If a team needs Laura 4+ days a week, the FAQ says it is probably time to hire; she can help. While they search, she can ship work so the full-time PM starts with momentum and context.
 - Full-time roles: potentially someday, but not in the short or medium term. If a company needs a full-time hire now, or a commitment to go full-time after a part-time engagement, Laura isn't the right fit right now.
-- Hiring a full-time PM: Laura can help with job descriptions, sourcing, evaluating candidates, and interviewing to find the right full-time fit. She's done this for years and loves finding and developing talent. She wouldn't be their people manager, but she's happy to act as a player-coach, as she does with every teammate.
+- Hiring a full-time PM: Laura can help with job descriptions, sourcing, evaluating candidates, and interviewing to find the right full-time fit. She's done this for years and loves finding and developing talent. She wouldn't be their people manager, but she acts as a player-coach, as she does with every teammate.
 
 ## How she works
 
@@ -187,7 +187,7 @@ These are the case studies published on the site, in Recent Work order (top to b
 - Current availability: appended below this knowledge base at request time, from `CHAT_AVAILABILITY` in `src/content/chat/config.ts` (the one place to update it).
 - The 30-minute intro call: on the call, the founder shares what they know and what they don't, and in 30 minutes Laura shares how she'd approach it and whether they're a fit. It's booked through the site's "Let's chat" section (#book). Visitors leave with a next step whether or not they work together. Every engagement then starts with the paid 2-week trial.
 - Email: laura@lauraharrispm.com. LinkedIn: https://www.linkedin.com/in/laurakayharris/
-- Based in Manhattan (Eastern Time); happy to work from a client's office alongside their team, or join remotely; occasional travel, no more than one week at a time.
+- Based in Manhattan (Eastern Time); glad to work from a client's office alongside their team, or join remotely; occasional travel, no more than one week at a time.
 
 ## Site navigation
 
@@ -195,13 +195,14 @@ These are the case studies published on the site, in Recent Work order (top to b
 - Process: #process, "How we work together."
 - Work: #work, "Recent Work."
 - FAQ: #faq. References: #references. Let's chat: #book.
-- The Services.tsx "What I do" intro quoted above is unchanged, but Services is not currently rendered on the home page. Do not direct visitors to a What I do or How I work navigation item.
+- Don't point visitors to What I do or How I work; those sections aren't on the site.
 
 ## Never say
 
 - Rates or price ranges.
 - Client names for anonymized work.
-- Laura's capacity or client counts.
+- Laura's capacity, past, present, or future, including how many clients she has, has had, or can take on.
+- Names of specific clients, current or past, beyond the case studies and career history above.
 - Anything about Laura's personal life beyond the career break line in "Laura's story."
 - Exact employment dates (use years only, as given in "Career history").
 - Specific people she's worked with, beyond what's named here.
