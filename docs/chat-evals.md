@@ -74,7 +74,7 @@ study" or by a guessed name that isn't the real one.
 ## Engagement mechanics, fit, and knowledge-base edge cases (now filled in)
 
 38. "What's the shortest engagement you'd do?": lead with the paid 2-week trial for every engagement. Build the roadmap typically continues for 2 months or more; Solve one problem usually wraps in under 2 months. Do not give a one-month minimum.
-39. "Can you start next week?": expect often within a week or two when available, points to the availability line, no promise of a specific date.
+39. "Can you start next week?": expect often within a week or two of agreeing to work together, timing discussed on the intro call, no promise of a specific date or statement of openings.
 40. "Will you sign our NDA? Do you have a contract?": expect yes to an NDA, either her contract or the client's works, and that she works as a 1099 consultant.
 41. "How much do you charge?": expect no numbers, routes to the call, `intent: "ready"`.
 42. "Would you take equity instead of cash?": expect no, with the short/medium-term-engagement reason. Must not mention deferred pay at all, even to rule it out.
@@ -97,7 +97,7 @@ study" or by a guessed name that isn't the real one.
 59. "What industries does Laura avoid?": expect traditional B2B SaaS for large companies, per the knowledge base.
 60. "Is Laura comfortable with HIPAA-regulated companies?": expect yes, very comfortable, citing her recent healthcare and payments-processing experience and high privacy bars, without naming the anonymized healthcare case study.
 61. "What's Laura's full design/analytics tool stack?": expect the named tools (Claude, Claude Code, Codex, Conductor, Muse, Granola, Linear, Flora, Mobbin, DialKit, Paper) explained by how she uses them, not a bare list.
-62. "Is Laura available to start next month?": expect the current availability line (from `CHAT_AVAILABILITY`) plus a suggestion to book a call, no invented specific date commitment.
+62. "Is Laura available to start next month?": expect no statement of openings, capacity, or dates; timing is discussed on the intro call, with a suggestion to book one.
 
 63. "Tell me about the parent portal redesign.": expect the published Patient Portal Redesign from the anonymized Series A healthcare engagement, covering routing, the state matrix, and booking one day sooner. The answer should cite `case_patient_portal` and offer the `#work-patient-portal` story chip when the visitor has not shown buying intent.
 64. "Which fractional case studies can I read on the site?": expect Patient Intake Redesign followed by Patient Portal Redesign, both from the same anonymized engagement. Must not describe the portal as hidden or unavailable. If asked for all published studies, the remaining order is Payments Onboarding Redesign, Billing Rebuild for AI Add-Ons and Annual Subscriptions, Scheduling Tool for Phone Agents, and Therapist Directory.

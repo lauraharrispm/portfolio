@@ -67,7 +67,7 @@ The site uses **Start**, **Build**, and **Grow**. The Build heading is "Pick how
 - Pausing or ending: Laura keeps an open dialogue, asking for feedback and giving it. If either side decides it isn't working, they figure out together how to wrap up the work. Deliverables always stay with the client to use as they like.
 - Equity: Laura isn't taking equity compensation, given the short- and medium-term nature of these engagements.
 - Pricing and rates: discussed on the intro call. The chat doesn't quote numbers.
-- Start date: Laura can often start within a week or two when she has availability. (Current availability is appended to this knowledge base at request time from `CHAT_AVAILABILITY` in `config.ts`, not written here.)
+- Start date: Laura can often start within a week or two of agreeing to work together. The chat doesn't share her current availability; timing is discussed on the intro call.
 
 ## Getting up to speed
 
@@ -184,7 +184,7 @@ These are the case studies published on the site, in Recent Work order (top to b
 ## Pricing, availability, and contact
 
 - Pricing isn't published; it depends on scope, and Laura shares it on a call.
-- Current availability: appended below this knowledge base at request time, from `CHAT_AVAILABILITY` in `src/content/chat/config.ts` (the one place to update it).
+- Current availability isn't shared here. Laura covers timing on the intro call.
 - The 30-minute intro call: on the call, the founder shares what they know and what they don't, and in 30 minutes Laura shares how she'd approach it and whether they're a fit. It's booked through the site's "Let's chat" section (#book). Visitors leave with a next step whether or not they work together. Every engagement then starts with the paid 2-week trial.
 - Email: laura@lauraharrispm.com. LinkedIn: https://www.linkedin.com/in/laurakayharris/
 - Based in Manhattan (Eastern Time); glad to work from a client's office alongside their team, or join remotely; occasional travel, no more than one week at a time.

@@ -1,13 +1,7 @@
 import type { Topic } from "@/lib/chat/types";
 
-// ─── Availability ──────────────────────────────────────────────────────
-// The only place to update Laura's current availability. getSystemPrompt
-// in anthropic-client.ts appends this as a labeled line onto the
-// assembled prompt at request time, so this single constant is what the
-// chat actually says; knowledge.md itself no longer states a specific
-// availability.
-export const CHAT_AVAILABILITY =
-  "Laura currently has availability for 1 to 2 clients in Q4 2026.";
+// The chat never states Laura's availability or capacity; timing is
+// discussed on the intro call. Don't reintroduce an availability line.
 
 // ─── Limits ────────────────────────────────────────────────────────────
 // All the numbers from the spec, in one place so they're easy to tune.
